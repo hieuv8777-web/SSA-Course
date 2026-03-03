@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SMART AI - HONEST LEARNING | Buổi 3</title>
+  <meta name="description" content="Buổi 3: Bộ nguyên tắc sử dụng AI (SMART AI - HONEST LEARNING)" />
+
+  <style>
+    :root{
+      /* Pastel pink theme */
+      --bg: #fff7fb;
+      --paper: rgba(255,255,255,.90);
+      --ink: #2a1830;
+      --muted: #6b4a63;
+
+      --pink-50:#fff0f7;
+      --pink-100:#ffe1f0;
+      --pink-200:#ffc6e3;
+      --pink-300:#ff9fd0;
+      --pink-400:#ff73ba;
+      --pink-500:#ff4aa6;
+      --pink-600:#e92c8c;
+      --pink-700:#b81f6d;
+
+      --border: rgba(233, 44, 140, .16);
+      --shadow: 0 14px 36px rgba(233, 44, 140, .12);
+      --radius: 18px;
+      --maxw: 1040px;
+      --tocw: 330px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--ink);
+      background:
+        radial-gradient(900px 520px at 12% 0%, rgba(255, 74, 166, .16), transparent 60%),
+        radial-gradient(860px 480px at 92% 10%, rgba(255, 159, 208, .22), transparent 60%),
+        radial-gradient(900px 520px at 50% 95%, rgba(255, 198, 227, .22), transparent 62%),
+        linear-gradient(180deg, var(--bg), #ffffff);
+      line-height:1.68;
+      overflow-x:hidden;
+    }
+
+    a{color: var(--pink-700); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* Top bar */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 247, 251, .76);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner{
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 12px 16px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 240px;
+    }
+    .logo{
+      width:36px; height:36px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+      box-shadow: 0 16px 26px rgba(233, 44, 140, .22);
+      position: relative;
+      overflow:hidden;
+      flex: 0 0 auto;
+    }
+    .logo:before{
+      content:"";
+      position:absolute; inset:-30%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.92), transparent 55%),
+        radial-gradient(circle at 70% 65%, rgba(255,255,255,.55), transparent 55%);
+      transform: rotate(12deg);
+    }
+    .brand-title{display:flex; flex-direction:column; line-height:1.1}
+    .brand-title strong{font-size:13px; letter-spacing:.05em}
+    .brand-title span{font-size:12px; color:var(--muted)}
+    .nav{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:flex-end;
+      width:100%;
+    }
+    .chip{
+      padding:8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.74);
+      font-size: 12.5px;
+      color: var(--ink);
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      cursor:pointer;
+      user-select:none;
+    }
+    .chip:hover{background: rgba(255,255,255,.99); border-color: rgba(233,44,140,.25)}
+    .chip:active{transform: scale(.98)}
+    .chip.primary{
+      background: linear-gradient(135deg, rgba(255,159,208,.28), rgba(255,74,166,.12));
+      border-color: rgba(233,44,140,.26);
+    }
+
+    /* Progress bar */
+    .progress{
+      height: 2px;
+      background: rgba(233,44,140,.10);
+      position: relative;
+      overflow:hidden;
+    }
+    .progress > div{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--pink-400), var(--pink-600));
+      transition: width .08s linear;
+    }
+
+    /* Layout */
+    .wrap{
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 18px 16px 86px;
+      display:grid;
+      grid-template-columns: var(--tocw) 1fr;
+      gap: 18px;
+      align-items:start;
+    }
+    @media (max-width: 1020px){
+      .wrap{grid-template-columns: 1fr;}
+      .brand{min-width: unset;}
+    }
+
+    /* Cards */
+    .card{
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .subtle{color: var(--muted); font-size: 13.5px}
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-weight: 650;
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.78);
+      border: 1px solid var(--border);
+    }
+    .dot{
+      width:8px; height:8px; border-radius:999px;
+      background: var(--pink-500);
+      box-shadow: 0 0 0 6px rgba(255, 74, 166, .14);
+    }
+
+    /* FULL-SCREEN COVER */
+    .cover{
+      min-height: calc(100vh - 58px);
+      display:flex;
+      align-items:stretch;
+      border-radius: var(--radius);
+      overflow:hidden;
+      border: 1px solid rgba(233,44,140,.18);
+      box-shadow: var(--shadow);
+      position: relative;
+      background:
+        radial-gradient(980px 560px at 15% 10%, rgba(255,74,166,.18), transparent 62%),
+        radial-gradient(860px 520px at 92% 0%, rgba(255,159,208,.30), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.90), rgba(255,240,247,.90));
+    }
+    .cover::before{
+      content:"";
+      position:absolute; inset:-30%;
+      background:
+        radial-gradient(circle at 25% 35%, rgba(255,255,255,.65), transparent 58%),
+        radial-gradient(circle at 75% 60%, rgba(233,44,140,.12), transparent 62%);
+      transform: rotate(12deg);
+      pointer-events:none;
+    }
+    .cover-grid{
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 16px;
+      padding: 28px;
+      align-items:center;
+    }
+    @media (max-width: 980px){
+      .cover-grid{grid-template-columns: 1fr; padding: 22px;}
+      .cover{min-height: calc(92vh - 58px);}
+    }
+    .cover h1{
+      margin: 14px 0 10px;
+      font-size: clamp(30px, 3.2vw, 46px);
+      line-height: 1.1;
+      letter-spacing: .02em;
+    }
+    .cover h1 small{
+      display:block;
+      font-size: 12.5px;
+      color: var(--muted);
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .cta-row{margin-top: 16px; display:flex; gap:10px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.84);
+      cursor:pointer;
+      user-select:none;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .btn:hover{background: rgba(255,255,255,.99); border-color: rgba(233,44,140,.26)}
+    .btn:active{transform: scale(.99)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(255,159,208,.30), rgba(255,74,166,.12));
+      border-color: rgba(233,44,140,.26);
+    }
+
+    /* Illustration card */
+    .illus-card{
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(233,44,140,.16);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 18px 30px rgba(233,44,140,.10);
+      position: relative;
+      overflow:hidden;
+    }
+    .illus-card::after{
+      content:"";
+      position:absolute; inset:-40%;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,159,208,.34), transparent 55%),
+        radial-gradient(circle at 70% 60%, rgba(255,74,166,.16), transparent 60%);
+      transform: rotate(-10deg);
+      pointer-events:none;
+    }
+    .illus{
+      position: relative;
+      z-index: 1;
+      width:100%;
+      height:auto;
+      display:block;
+    }
+
+    /* TOC */
+    .toc{ position: sticky; top: 74px; }
+    .toc .pad{padding: 14px}
+    .toc h3{font-size: 14px; margin: 0 0 10px}
+    .toc a{
+      display:block;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .toc a:hover{
+      background: rgba(255,255,255,.92);
+      border-color: rgba(233,44,140,.14);
+      text-decoration:none;
+    }
+    .toc .group{
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(233,44,140,.22);
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--pink-700);
+      background: rgba(255, 74, 166, .08);
+      border: 1px solid rgba(233,44,140,.16);
+      margin-right: 6px;
+    }
+
+    /* Sections */
+    main .section{scroll-margin-top: 92px}
+    .section-header{padding: 18px 18px 0}
+    .section-header h2{
+      font-size: 18px;
+      margin: 0 0 6px;
+      display:flex;
+      align-items:baseline;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .badge-num{
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      color: var(--pink-700);
+      background: rgba(255,74,166,.08);
+      border: 1px solid rgba(233,44,140,.16);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .section-header p{margin:0; color: var(--muted); font-size: 13.5px}
+    .content{padding: 10px 18px 18px}
+    .content p{margin: 10px 0}
+    .content ul{margin: 8px 0 8px 20px}
+    .content li{margin: 6px 0}
+    .hr{
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(233,44,140,.22), transparent);
+      margin: 14px 0;
+    }
+    .callout{
+      border-radius: 16px;
+      padding: 12px 12px;
+      border: 1px solid rgba(233,44,140,.18);
+      background: linear-gradient(135deg, rgba(255,240,247,.96), rgba(255,255,255,.96));
+      box-shadow: 0 14px 26px rgba(233,44,140,.08);
+      margin: 12px 0;
+    }
+    .callout strong{color: var(--pink-700)}
+
+    .grid-2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    @media (max-width: 760px){
+      .grid-2{grid-template-columns: 1fr;}
+    }
+    .mini{
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid rgba(233,44,140,.14);
+      background: rgba(255,255,255,.82);
+    }
+    .mini h4{margin:0 0 6px; font-size: 14px}
+    .mini p{margin:0; color: var(--muted); font-size: 13px}
+
+    .figure{
+      border-radius: 16px;
+      border: 1px solid rgba(233,44,140,.14);
+      background: rgba(255,255,255,.74);
+      overflow:hidden;
+      box-shadow: 0 12px 22px rgba(233,44,140,.08);
+      margin: 14px 0;
+    }
+    .figure .cap{
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      border-top: 1px solid rgba(233,44,140,.10);
+      background: rgba(255,240,247,.55);
+    }
+    .figure svg{width:100%; height:auto; display:block}
+
+    /* Collapsible */
+    details{
+      border: 1px solid rgba(233,44,140,.14);
+      border-radius: 16px;
+      background: rgba(255,255,255,.80);
+      padding: 10px 12px;
+      margin: 12px 0;
+    }
+    summary{
+      cursor:pointer;
+      font-weight: 900;
+      color: var(--pink-700);
+      list-style: none;
+    }
+    summary::-webkit-details-marker{display:none}
+    details .subtle{margin-top:6px}
+
+    /* Table */
+    .table-wrap{
+      overflow:auto;
+      border-radius: 16px;
+      border: 1px solid rgba(233,44,140,.14);
+      background: rgba(255,255,255,.86);
+      box-shadow: 0 12px 22px rgba(233,44,140,.06);
+      margin-top: 12px;
+    }
+    table{
+      width:100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+    th, td{
+      padding: 12px 12px;
+      border-bottom: 1px solid rgba(233,44,140,.10);
+      text-align:left;
+      vertical-align: top;
+      font-size: 13px;
+    }
+    th{
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(255,240,247,.65);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    td small{color: var(--muted)}
+    .check{
+      display:flex; align-items:center; gap:10px;
+    }
+    .check input{
+      width:18px; height:18px;
+      accent-color: var(--pink-600);
+    }
+
+    /* Footer */
+    footer{
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+      color: var(--muted);
+      font-size: 12.5px;
+      text-align:center;
+    }
+
+    /* Floating actions */
+    .fab{
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      z-index:70;
+    }
+    .fab button{
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      border: 1px solid rgba(233,44,140,.22);
+      background: rgba(255,255,255,.86);
+      box-shadow: 0 14px 24px rgba(233,44,140,.14);
+      cursor:pointer;
+      font-size: 18px;
+      color: var(--ink);
+    }
+    .fab button:hover{background: rgba(255,255,255,.99)}
+  </style>
+</head>
+
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="brand-title">
+          <strong>SMART AI - HONEST LEARNING</strong>
+          <span>Ebook • Buổi 3</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Điều hướng nhanh">
+        <span class="chip primary" data-jump="#cover">Bìa</span>
+        <span class="chip" data-jump="#disclaimer">Miễn trừ</span>
+        <span class="chip" data-jump="#role">Vai trò</span>
+        <span class="chip" data-jump="#principles">Nguyên tắc</span>
+        <span class="chip" data-jump="#exercise">Bài tập</span>
+      </nav>
+    </div>
+    <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+  </header>
+
+  <div class="wrap">
+    <!-- TOC -->
+    <aside class="toc card" aria-label="Mục lục">
+      <div class="pad">
+        <h3>Mục lục</h3>
+
+        <a href="#cover">01 • Bìa ebook</a>
+        <a href="#disclaimer">02 • Tuyên bố miễn trừ trách nhiệm</a>
+
+        <div class="group">
+          <a href="#overview">03 • Buổi 3: Bộ nguyên tắc sử dụng AI</a>
+          <a href="#role">3.1 • Vai trò của buổi học</a>
+          <a href="#boundary">3.2 • Ranh giới đạo đức trong sử dụng AI</a>
+
+          <a href="#principles">04 • Bộ nguyên tắc sử dụng AI có trách nhiệm</a>
+          <a href="#p1">4.1 • AI không thay thế tư duy cá nhân</a>
+          <a href="#p2">4.2 • Hiểu rõ trước khi sử dụng</a>
+          <a href="#p3">4.3 • Kiểm chứng và điều chỉnh học thuật</a>
+          <a href="#p4">4.4 • Minh bạch và trung thực</a>
+          <a href="#exercise">4.5 • Bài tập ứng dụng</a>
+
+          <a href="#responsibility">05 • Trách nhiệm học thuật của sinh viên</a>
+          <a href="#violation">06 • Tình huống minh họa vi phạm nguyên tắc</a>
+          <a href="#conclusion">07 • Kết luận buổi học</a>
+        </div>
+
+        <div class="group subtle">
+          <div style="padding:8px 10px">
+            <span class="pill">Tone</span> Hồng nhạt (pastel)<br/>
+            <span class="pill">UI</span> Bìa full màn hình + minh họa<br/>
+            <span class="pill">Tip</span> Ctrl/Cmd + P để lưu PDF
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main aria-label="Nội dung ebook">
+      <!-- Cover -->
+      <section id="cover" class="cover section" aria-label="Bìa ebook">
+        <div class="cover-grid">
+          <div>
+            <div class="kicker"><span class="dot"></span> Từ “biết” → “tự điều chỉnh hành vi” khi dùng AI</div>
+
+            <h1>
+              <small>SMART AI • HONEST LEARNING</small>
+              Buổi 3: Bộ nguyên tắc sử dụng AI
+            </h1>
+
+            <p class="subtle" style="font-size:14px;">
+              Buổi 3 hướng đến việc xây dựng hệ thống nguyên tắc hành vi như kim chỉ nam cho sinh viên khi sử dụng AI trong học tập,
+              nghiên cứu và đánh giá học thuật.
+            </p>
+
+            <div class="cta-row">
+              <button class="btn primary" data-jump="#disclaimer" type="button">🚀 Bắt đầu đọc</button>
+              <button class="btn" id="toggleReading" type="button">🪄 Chế độ đọc dễ</button>
+              <button class="btn" id="printBtn" type="button">🖨️ In / Lưu PDF</button>
+            </div>
+
+            <div class="callout" style="margin-top:16px;">
+              <strong>Thông điệp chính:</strong>
+              <div class="subtle" style="margin-top:6px;">
+                AI chỉ thực sự có giá trị khi nó phục vụ cho sự phát triển tư duy của con người, chứ không phải khi nó thay thế tư duy đó.
+              </div>
+            </div>
+          </div>
+
+          <div class="illus-card" aria-label="Minh họa bìa">
+            <!-- Inline SVG illustration -->
+            <svg class="illus" viewBox="0 0 520 420" role="img" aria-label="Minh họa bộ nguyên tắc sử dụng AI">
+              <defs>
+                <linearGradient id="hg1" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#ff9fd0" stop-opacity=".95"/>
+                  <stop offset="1" stop-color="#e92c8c" stop-opacity=".9"/>
+                </linearGradient>
+                <linearGradient id="hg2" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".93"/>
+                  <stop offset="1" stop-color="#fff0f7" stop-opacity=".93"/>
+                </linearGradient>
+                <filter id="hsh" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#e92c8c" flood-opacity=".18"/>
+                </filter>
+              </defs>
+
+              <!-- Background blobs -->
+              <path d="M90,90 C150,10 270,10 330,80 C390,150 470,140 470,220 C470,300 400,360 320,360 C240,360 190,420 120,380 C50,340 20,250 40,180 C60,120 60,120 90,90 Z"
+                    fill="url(#hg1)" opacity=".16"/>
+              <circle cx="410" cy="92" r="58" fill="#ff9fd0" opacity=".25"/>
+              <circle cx="110" cy="300" r="70" fill="#ff4aa6" opacity=".14"/>
+
+              <!-- Compass/guide card -->
+              <g filter="url(#hsh)">
+                <rect x="125" y="150" width="285" height="190" rx="18" fill="url(#hg2)" stroke="#ffc6e3"/>
+                <text x="170" y="194" font-family="ui-sans-serif, system-ui" font-weight="900" font-size="16" fill="#b81f6d">BỘ NGUYÊN TẮC</text>
+                <rect x="170" y="206" width="190" height="12" rx="6" fill="#ffe1f0"/>
+                <rect x="170" y="228" width="220" height="12" rx="6" fill="#fff0f7"/>
+                <rect x="170" y="250" width="160" height="12" rx="6" fill="#fff0f7"/>
+
+                <!-- Compass icon -->
+                <circle cx="190" cy="282" r="26" fill="#ff9fd0" opacity=".28" stroke="#ffc6e3"/>
+                <path d="M190 264 L200 292 L190 300 L180 272 Z" fill="#e92c8c" opacity=".85"/>
+                <circle cx="190" cy="282" r="4" fill="#b81f6d" opacity=".9"/>
+                <text x="230" y="288" font-family="ui-sans-serif, system-ui" font-weight="800" font-size="12.5" fill="#6b4a63">Kim chỉ nam hành vi</text>
+              </g>
+
+              <!-- AI bubble -->
+              <g filter="url(#hsh)">
+                <rect x="354" y="110" width="130" height="90" rx="16" fill="#ffffff" opacity=".92" stroke="#ffc6e3"/>
+                <text x="419" y="158" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-weight="900" font-size="22" fill="#b81f6d">AI</text>
+                <path d="M399 200 L424 200 L412 220 Z" fill="#ffffff" stroke="#ffc6e3"/>
+              </g>
+
+              <text x="260" y="410" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="12.5" fill="#6b4a63">
+                Hỗ trợ • Hiểu rõ • Kiểm chứng • Minh bạch
+              </text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Disclaimer -->
+      <section id="disclaimer" class="card section" aria-label="Tuyên bố miễn trừ">
+        <div class="section-header">
+          <h2><span class="badge-num">02</span> Tuyên bố miễn trừ trách nhiệm</h2>
+          <p>Vui lòng đọc kỹ trước khi sử dụng nội dung.</p>
+        </div>
+        <div class="content">
+          <div class="callout">
+            <strong>Tuyên bố:</strong>
+            <p style="margin:8px 0 0;">
+              “Nội dung bài giảng mang tính chất tham khảo. Công nghệ AI thay đổi liên tục và tác giả không chịu trách nhiệm về các sai số của AI trong tương lai.
+              Người dùng cần giữ vai trò là <strong>“người kiểm chứng cuối cùng”</strong>.”
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Overview -->
+      <section id="overview" class="card section" aria-label="Buổi 3: Bộ nguyên tắc sử dụng AI">
+        <div class="section-header">
+          <h2><span class="badge-num">03</span> Buổi 3: Bộ nguyên tắc sử dụng AI</h2>
+          <p>Từ nhận thức và kỹ năng sang hệ nguyên tắc hành vi.</p>
+        </div>
+        <div class="content">
+          <div class="figure" aria-label="Minh họa: tiến trình 3 buổi">
+            <svg viewBox="0 0 920 250" role="img" aria-label="Tiến trình Buổi 1-2-3">
+              <rect x="0" y="0" width="920" height="250" fill="#ffffff" opacity=".76"/>
+              <g font-family="ui-sans-serif, system-ui">
+                <rect x="44" y="66" width="260" height="118" rx="18" fill="#fff0f7" stroke="#ffc6e3"/>
+                <text x="174" y="106" text-anchor="middle" font-size="14" font-weight="900" fill="#b81f6d">Buổi 1</text>
+                <text x="174" y="130" text-anchor="middle" font-size="12.5" fill="#6b4a63">Nhận thức về AI</text>
+                <text x="174" y="152" text-anchor="middle" font-size="12.5" fill="#6b4a63">Đạo đức học thuật</text>
+
+                <rect x="330" y="66" width="260" height="118" rx="18" fill="#ffffff" stroke="#ffc6e3"/>
+                <text x="460" y="106" text-anchor="middle" font-size="14" font-weight="900" fill="#b81f6d">Buổi 2</text>
+                <text x="460" y="130" text-anchor="middle" font-size="12.5" fill="#6b4a63">Thẩm định thông tin</text>
+                <text x="460" y="152" text-anchor="middle" font-size="12.5" fill="#6b4a63">Tư duy phản biện</text>
+
+                <rect x="616" y="66" width="260" height="118" rx="18" fill="#fff0f7" stroke="#ffc6e3"/>
+                <text x="746" y="106" text-anchor="middle" font-size="14" font-weight="900" fill="#b81f6d">Buổi 3</text>
+                <text x="746" y="130" text-anchor="middle" font-size="12.5" fill="#6b4a63">Bộ nguyên tắc</text>
+                <text x="746" y="152" text-anchor="middle" font-size="12.5" fill="#6b4a63">Tự điều chỉnh hành vi</text>
+
+                <path d="M304 125 H330" stroke="#ffc6e3" stroke-width="5" stroke-linecap="round"/>
+                <path d="M590 125 H616" stroke="#ffc6e3" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="317" cy="125" r="7" fill="#ff4aa6" opacity=".85"/>
+                <circle cx="603" cy="125" r="7" fill="#ff4aa6" opacity=".85"/>
+              </g>
+            </svg>
+            <div class="cap">Minh họa: Buổi 3 là bước chuyển từ “biết” (nhận thức/kỹ năng) sang “tự điều chỉnh hành vi” (nguyên tắc).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Role -->
+      <section id="role" class="card section" aria-label="Vai trò của buổi học">
+        <div class="section-header">
+          <h2><span class="badge-num">3.1</span> Vai trò của buổi học</h2>
+          <p>Trả lời câu hỏi cốt lõi: dùng AI thế nào cho đúng chuẩn mực đạo đức trong học thuật đại học?</p>
+        </div>
+        <div class="content">
+          <p>
+            Sau khi người học đã có nhận thức nền tảng về AI và đạo đức học thuật (Buổi 1), đồng thời được trang bị kỹ năng thẩm định và phản biện thông tin do AI cung cấp (Buổi 2),
+            Buổi 3 được thiết kế nhằm giải quyết một câu hỏi cốt lõi: Làm thế nào để sử dụng AI đúng chuẩn mực đạo đức trong môi trường học thuật đại học?
+          </p>
+          <p>
+            Khác với các buổi trước tập trung vào nhận thức và kỹ năng, buổi học này hướng đến việc xây dựng hệ thống nguyên tắc hành vi,
+            đóng vai trò như kim chỉ nam cho sinh viên khi sử dụng AI trong học tập, nghiên cứu và đánh giá học thuật.
+            Đây là bước chuyển từ “biết” sang “tự điều chỉnh hành vi”.
+          </p>
+
+          <div class="callout">
+            <strong>Tóm lược 1 câu:</strong>
+            Buổi 3 giúp bạn “dùng AI đúng cách” bằng một bộ nguyên tắc rõ ràng để không vượt ranh giới đạo đức.
+          </div>
+        </div>
+      </section>
+
+      <!-- Boundary -->
+      <section id="boundary" class="card section" aria-label="Ranh giới đạo đức trong sử dụng AI">
+        <div class="section-header">
+          <h2><span class="badge-num">3.2</span> Ranh giới đạo đức trong sử dụng AI: Nền tảng để xây dựng nguyên tắc</h2>
+          <p>Phân biệt: AI hỗ trợ học tập vs AI trở thành công cụ gian lận.</p>
+        </div>
+        <div class="content">
+          <p>
+            Trong môi trường giáo dục đại học, AI có thể được sử dụng theo hai hướng trái ngược: hỗ trợ học tập hoặc trở thành công cụ gian lận.
+            Việc phân biệt ranh giới này không nhằm cấm đoán công nghệ, mà nhằm xác định giới hạn đạo đức để đảm bảo rằng AI không làm sai lệch mục tiêu giáo dục.
+          </p>
+
+          <div class="grid-2">
+            <div class="mini">
+              <h4>✅ AI phù hợp về mặt đạo đức khi</h4>
+              <p>nó hỗ trợ quá trình tư duy của người học, giúp tổ chức ý tưởng, tiếp cận vấn đề đa chiều hoặc cải thiện hình thức diễn đạt.</p>
+              <p class="subtle" style="margin-top:8px;">Trong những trường hợp này, sinh viên vẫn giữ vai trò trung tâm: xây dựng lập luận, lựa chọn nội dung và chịu trách nhiệm học thuật đối với sản phẩm cuối cùng.</p>
+            </div>
+
+            <div class="mini">
+              <h4>⛔ AI vượt ranh giới khi</h4>
+              <p>nó thay thế hoàn toàn quá trình suy nghĩ, lập luận và sáng tạo cá nhân.</p>
+              <p class="subtle" style="margin-top:8px;">Việc nộp nội dung do AI tạo ra như sản phẩm cá nhân, hoặc không thể giải thích bài làm của chính mình, là dấu hiệu cho thấy AI đã trở thành công cụ gian lận học thuật.</p>
+            </div>
+          </div>
+
+          <div class="figure" aria-label="Minh họa ranh giới">
+            <svg viewBox="0 0 920 260" role="img" aria-label="Ranh giới hỗ trợ vs gian lận">
+              <rect x="0" y="0" width="920" height="260" fill="#ffffff" opacity=".76"/>
+              <g font-family="ui-sans-serif, system-ui">
+                <rect x="40" y="46" width="400" height="170" rx="18" fill="#fff0f7" stroke="#ffc6e3"/>
+                <rect x="480" y="46" width="400" height="170" rx="18" fill="#ffffff" stroke="#ffc6e3"/>
+
+                <text x="80" y="82" font-size="16" font-weight="900" fill="#b81f6d">Hỗ trợ học tập</text>
+                <text x="80" y="112" font-size="13" fill="#6b4a63">• Bạn giữ tư duy lõi</text>
+                <text x="80" y="136" font-size="13" fill="#6b4a63">• Bạn chịu trách nhiệm</text>
+                <text x="80" y="160" font-size="13" fill="#6b4a63">• AI hỗ trợ diễn đạt/ý tưởng</text>
+                <circle cx="370" cy="170" r="22" fill="#ff4aa6" opacity=".14"/>
+                <path d="M360 170 L368 178 L384 162" fill="none" stroke="#e92c8c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <text x="520" y="82" font-size="16" font-weight="900" fill="#b81f6d">Gian lận học thuật</text>
+                <text x="520" y="112" font-size="13" fill="#6b4a63">• AI nghĩ/viết thay hoàn toàn</text>
+                <text x="520" y="136" font-size="13" fill="#6b4a63">• Bạn không làm chủ nội dung</text>
+                <text x="520" y="160" font-size="13" fill="#6b4a63">• Nộp như sản phẩm cá nhân</text>
+                <circle cx="820" cy="170" r="22" fill="#ff4aa6" opacity=".08"/>
+                <path d="M810 160 L830 180 M830 160 L810 180" stroke="#e92c8c" stroke-width="4" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <div class="cap">Minh họa: Ranh giới nằm ở việc AI “hỗ trợ tư duy” hay “thay thế tư duy”.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Principles -->
+      <section id="principles" class="card section" aria-label="Bộ nguyên tắc sử dụng AI có trách nhiệm trong học thuật">
+        <div class="section-header">
+          <h2><span class="badge-num">04</span> Bộ nguyên tắc sử dụng AI có trách nhiệm trong học thuật</h2>
+          <p>Hệ nguyên tắc hành vi để sử dụng AI đúng chuẩn mực đạo đức trong môi trường học thuật đại học.</p>
+        </div>
+        <div class="content">
+          <details id="p1" open>
+            <summary>3.1. Nguyên tắc AI không thay thế tư duy cá nhân</summary>
+            <div class="subtle">
+              <p>
+                Nguyên tắc cốt lõi đầu tiên khẳng định rằng AI chỉ được sử dụng để hỗ trợ quá trình tư duy, không được thay thế tư duy cá nhân của người học.
+                Sinh viên có thể sử dụng AI để gợi ý dàn ý hoặc định hướng tiếp cận một vấn đề học thuật, nhưng việc triển khai nội dung, xây dựng lập luận và lựa chọn ví dụ phải do sinh viên tự thực hiện.
+                Khi AI trở thành “người suy nghĩ thay”, giá trị học tập của bài làm không còn được đảm bảo.
+              </p>
+            </div>
+          </details>
+
+          <details id="p2">
+            <summary>3.2. Nguyên tắc hiểu rõ trước khi sử dụng</summary>
+            <div class="subtle">
+              <p>
+                Việc sử dụng AI chỉ được xem là phù hợp khi sinh viên thực sự hiểu nội dung mà AI cung cấp.
+                Sinh viên không nên đưa vào bài làm những thông tin, lập luận hoặc dẫn chứng mà bản thân không thể giải thích hoặc kiểm chứng.
+                Nguyên tắc này nhấn mạnh trách nhiệm nhận thức của người học, đồng thời ngăn chặn việc sử dụng AI một cách máy móc, thiếu kiểm soát.
+              </p>
+            </div>
+          </details>
+
+          <details id="p3">
+            <summary>3.3. Nguyên tắc kiểm chứng và điều chỉnh học thuật</summary>
+            <div class="subtle">
+              <p>
+                Mọi nội dung do AI hỗ trợ đều cần được sinh viên đối chiếu với tài liệu học thuật, phân tích tính phù hợp và điều chỉnh cho đúng với yêu cầu của môn học.
+                AI không phải là nguồn tri thức tuyệt đối, do đó việc kiểm chứng thông tin không chỉ là yêu cầu kỹ thuật mà còn là nghĩa vụ đạo đức trong học thuật.
+                Nguyên tắc này giúp đảm bảo rằng sản phẩm học tập đáp ứng các tiêu chuẩn về độ chính xác và tính học thuật.
+              </p>
+            </div>
+          </details>
+
+          <details id="p4">
+            <summary>3.4. Nguyên tắc minh bạch và trung thực</summary>
+            <div class="subtle">
+              <p>
+                Minh bạch là nền tảng của đạo đức học thuật trong thời đại AI.
+                Khi được phép sử dụng AI, sinh viên cần khai báo rõ ràng mức độ và mục đích sử dụng, đồng thời tuân thủ các quy định cụ thể của giảng viên và học phần.
+                Việc ghi nhận vai trò hỗ trợ của AI không làm giảm giá trị bài làm, mà ngược lại, thể hiện tinh thần trung thực và trách nhiệm học thuật của người học.
+              </p>
+            </div>
+          </details>
+
+          <div class="figure" aria-label="Minh họa 4 nguyên tắc">
+            <svg viewBox="0 0 920 270" role="img" aria-label="4 principles map">
+              <rect x="0" y="0" width="920" height="270" fill="#ffffff" opacity=".76"/>
+              <g font-family="ui-sans-serif, system-ui">
+                <rect x="52" y="78" width="190" height="110" rx="18" fill="#fff0f7" stroke="#ffc6e3"/>
+                <text x="147" y="116" text-anchor="middle" font-size="14" font-weight="900" fill="#b81f6d">Không thay thế tư duy</text>
+                <text x="147" y="142" text-anchor="middle" font-size="12.5" fill="#6b4a63">AI hỗ trợ</text>
+                <text x="147" y="162" text-anchor="middle" font-size="12.5" fill="#6b4a63">Bạn làm chủ</text>
+
+                <rect x="268" y="78" width="190" height="110" rx="18" fill="#ffffff" stroke="#ffc6e3"/>
+                <text x="363" y="116" text-anchor="middle" font-size="14" font-weight="900" fill="#b81f6d">Hiểu rõ</text>
+                <text x="363" y="142" text-anchor="middle" font-size="12.5" fill="#6b4a63">Giải thích được</text>
+                <text x="363" y="162" text-anchor="middle" font-size="12.5" fill="#6b4a63">Kiểm chứng được</text>
+
+                <rect x="484" y="78" width="190" height="110" rx="18" fill="#fff0f7" stroke="#ffc6e3"/>
+                <text x="579" y="116" text-anchor="middle" font-size="14" font-weight="900" fill="#b81f6d">Kiểm chứng</text>
+                <text x="579" y="142" text-anchor="middle" font-size="12.5" fill="#6b4a63">Đối chiếu tài liệu</text>
+                <text x="579" y="162" text-anchor="middle" font-size="12.5" fill="#6b4a63">Điều chỉnh học thuật</text>
+
+                <rect x="700" y="78" width="190" height="110" rx="18" fill="#ffffff" stroke="#ffc6e3"/>
+                <text x="795" y="116" text-anchor="middle" font-size="14" font-weight="900" fill="#b81f6d">Minh bạch</text>
+                <text x="795" y="142" text-anchor="middle" font-size="12.5" fill="#6b4a63">Khai báo mức độ</text>
+                <text x="795" y="162" text-anchor="middle" font-size="12.5" fill="#6b4a63">Trung thực</text>
+
+                <path d="M242 133 H268" stroke="#ffc6e3" stroke-width="5" stroke-linecap="round"/>
+                <path d="M458 133 H484" stroke="#ffc6e3" stroke-width="5" stroke-linecap="round"/>
+                <path d="M674 133 H700" stroke="#ffc6e3" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="255" cy="133" r="7" fill="#ff4aa6" opacity=".85"/>
+                <circle cx="471" cy="133" r="7" fill="#ff4aa6" opacity=".85"/>
+                <circle cx="687" cy="133" r="7" fill="#ff4aa6" opacity=".85"/>
+              </g>
+            </svg>
+            <div class="cap">Minh họa: 4 nguyên tắc là “hàng rào” giúp AI phục vụ học tập mà không làm sai lệch mục tiêu giáo dục.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Exercise -->
+      <section id="exercise" class="card section" aria-label="Bài tập ứng dụng">
+        <div class="section-header">
+          <h2><span class="badge-num">4.5</span> Bài tập ứng dụng</h2>
+          <p>Tự đánh giá một bài tập/sản phẩm học tập có dùng AI theo bảng kiểm.</p>
+        </div>
+        <div class="content">
+          <p>
+            <strong>Yêu cầu:</strong> Sinh viên lựa chọn một bài tập hoặc sản phẩm học tập mà mình đã hoặc sẽ sử dụng AI hỗ trợ, sau đó tự đánh giá theo bảng sau:
+          </p>
+
+          <div class="table-wrap" role="region" aria-label="Bảng tự đánh giá nguyên tắc sử dụng AI" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nguyên tắc sử dụng AI</th>
+                  <th>Đã thực hiện</th>
+                  <th>Chưa thực hiện</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>AI chỉ hỗ trợ, không thay thế tư duy cá nhân</td>
+                  <td><div class="check"><input type="checkbox" aria-label="Đã thực hiện: AI chỉ hỗ trợ" /></div></td>
+                  <td><div class="check"><input type="checkbox" aria-label="Chưa thực hiện: AI chỉ hỗ trợ" /></div></td>
+                </tr>
+                <tr>
+                  <td>Tôi hiểu rõ và kiểm chứng nội dung do AI tạo ra</td>
+                  <td><div class="check"><input type="checkbox" aria-label="Đã thực hiện: hiểu rõ và kiểm chứng" /></div></td>
+                  <td><div class="check"><input type="checkbox" aria-label="Chưa thực hiện: hiểu rõ và kiểm chứng" /></div></td>
+                </tr>
+                <tr>
+                  <td>Tôi có chỉnh sửa, bổ sung và cá nhân hóa bài làm</td>
+                  <td><div class="check"><input type="checkbox" aria-label="Đã thực hiện: chỉnh sửa và cá nhân hóa" /></div></td>
+                  <td><div class="check"><input type="checkbox" aria-label="Chưa thực hiện: chỉnh sửa và cá nhân hóa" /></div></td>
+                </tr>
+                <tr>
+                  <td>Tôi sẵn sàng giải thích cách sử dụng AI nếu được yêu cầu</td>
+                  <td><div class="check"><input type="checkbox" aria-label="Đã thực hiện: sẵn sàng giải thích" /></div></td>
+                  <td><div class="check"><input type="checkbox" aria-label="Chưa thực hiện: sẵn sàng giải thích" /></div></td>
+                </tr>
+                <tr>
+                  <td>Việc sử dụng AI không vi phạm quy định học thuật</td>
+                  <td><div class="check"><input type="checkbox" aria-label="Đã thực hiện: không vi phạm quy định" /></div></td>
+                  <td><div class="check"><input type="checkbox" aria-label="Chưa thực hiện: không vi phạm quy định" /></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>Gợi ý tự kiểm nhanh:</strong>
+            <p style="margin:8px 0 0;" class="subtle">
+              Nếu bạn bị hỏi “AI được dùng ở bước nào?” và “Bạn có thể giải thích nội dung này không?”, bạn cần trả lời rõ ràng và tự tin.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Responsibility -->
+      <section id="responsibility" class="card section" aria-label="Trách nhiệm học thuật của sinh viên">
+        <div class="section-header">
+          <h2><span class="badge-num">05</span> Trách nhiệm học thuật của sinh viên khi áp dụng các nguyên tắc</h2>
+          <p>AI không chịu điểm số và không chịu kỷ luật — sinh viên là người chịu trách nhiệm.</p>
+        </div>
+        <div class="content">
+          <p>
+            Trong mọi trường hợp, trách nhiệm học thuật luôn thuộc về sinh viên – người trực tiếp nộp bài, nhận đánh giá và chịu hệ quả học vụ.
+            AI không chịu kỷ luật, không nhận điểm số và không gánh chịu trách nhiệm đạo đức hay pháp lý.
+            Do đó, việc tuân thủ bộ nguyên tắc sử dụng AI có trách nhiệm không chỉ là yêu cầu của giảng viên,
+            mà còn là cam kết đạo đức cá nhân của mỗi sinh viên trong môi trường đại học.
+          </p>
+
+          <div class="figure" aria-label="Minh họa trách nhiệm">
+            <svg viewBox="0 0 920 240" role="img" aria-label="Responsibility belongs to student">
+              <rect x="0" y="0" width="920" height="240" fill="#ffffff" opacity=".76"/>
+              <g font-family="ui-sans-serif, system-ui">
+                <rect x="70" y="56" width="360" height="128" rx="18" fill="#fff0f7" stroke="#ffc6e3"/>
+                <text x="102" y="92" font-size="15" font-weight="900" fill="#b81f6d">Sinh viên</text>
+                <text x="102" y="122" font-size="12.5" fill="#6b4a63">• Nộp bài</text>
+                <text x="102" y="144" font-size="12.5" fill="#6b4a63">• Nhận đánh giá</text>
+                <text x="102" y="166" font-size="12.5" fill="#6b4a63">• Chịu hệ quả học vụ</text>
+
+                <rect x="490" y="56" width="360" height="128" rx="18" fill="#ffffff" stroke="#ffc6e3"/>
+                <text x="522" y="92" font-size="15" font-weight="900" fill="#b81f6d">AI</text>
+                <text x="522" y="122" font-size="12.5" fill="#6b4a63">• Không chịu kỷ luật</text>
+                <text x="522" y="144" font-size="12.5" fill="#6b4a63">• Không nhận điểm số</text>
+                <text x="522" y="166" font-size="12.5" fill="#6b4a63">• Không chịu trách nhiệm đạo đức/pháp lý</text>
+
+                <path d="M430 120 H490" stroke="#ffc6e3" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="460" cy="120" r="7" fill="#ff4aa6" opacity=".85"/>
+              </g>
+            </svg>
+            <div class="cap">Minh họa: Trách nhiệm học thuật luôn thuộc về sinh viên, không thể “chuyển” sang AI.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Violation case -->
+      <section id="violation" class="card section" aria-label="Tình huống minh họa vi phạm nguyên tắc">
+        <div class="section-header">
+          <h2><span class="badge-num">06</span> Tình huống học thuật minh họa việc vi phạm nguyên tắc</h2>
+          <p>Một tình huống điển hình: AI thay thế tư duy cốt lõi.</p>
+        </div>
+        <div class="content">
+          <div class="callout">
+            <strong>Xét trường hợp:</strong>
+            <p style="margin:8px 0 0;">
+              ột sinh viên sử dụng AI để viết toàn bộ bài tiểu luận, sau đó chỉnh sửa một số câu chữ và nộp bài với tư cách là sản phẩm cá nhân.
+            </p>
+          </div>
+
+          <p>
+            Trong tình huống này, AI đã thay thế tư duy cốt lõi, sinh viên không làm chủ nội dung và vi phạm đồng thời các nguyên tắc về trung thực,
+            minh bạch và trách nhiệm học thuật. Dù có chỉnh sửa về mặt hình thức, hành vi này vẫn được xem là vi phạm đạo đức học thuật.
+          </p>
+
+          <div class="figure" aria-label="Minh họa vi phạm">
+            <svg viewBox="0 0 920 240" role="img" aria-label="Violation flow">
+              <rect x="0" y="0" width="920" height="240" fill="#ffffff" opacity=".76"/>
+              <g font-family="ui-sans-serif, system-ui">
+                <rect x="60" y="70" width="260" height="110" rx="18" fill="#ffffff" stroke="#ffc6e3"/>
+                <text x="190" y="110" text-anchor="middle" font-size="14" font-weight="900" fill="#b81f6d">AI viết toàn bộ</text>
+                <text x="190" y="136" text-anchor="middle" font-size="12.5" fill="#6b4a63">Tư duy bị thay thế</text>
+
+                <rect x="360" y="70" width="200" height="110" rx="18" fill="#fff0f7" stroke="#ffc6e3"/>
+                <text x="460" y="110" text-anchor="middle" font-size="14" font-weight="900" fill="#b81f6d">Chỉnh sửa</text>
+                <text x="460" y="136" text-anchor="middle" font-size="12.5" fill="#6b4a63">Chỉ “hình thức”</text>
+
+                <rect x="600" y="70" width="260" height="110" rx="18" fill="#ffffff" stroke="#ffc6e3"/>
+                <text x="730" y="110" text-anchor="middle" font-size="14" font-weight="900" fill="#b81f6d">Nộp như cá nhân</text>
+                <text x="730" y="136" text-anchor="middle" font-size="12.5" fill="#6b4a63">Vi phạm nguyên tắc</text>
+
+                <path d="M320 125 H360" stroke="#ffc6e3" stroke-width="5" stroke-linecap="round"/>
+                <path d="M560 125 H600" stroke="#ffc6e3" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="340" cy="125" r="7" fill="#ff4aa6" opacity=".85"/>
+                <circle cx="580" cy="125" r="7" fill="#ff4aa6" opacity=".85"/>
+
+                <circle cx="852" cy="124" r="20" fill="#ff4aa6" opacity=".08"/>
+                <path d="M842 114 L862 134 M862 114 L842 134" stroke="#e92c8c" stroke-width="4" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <div class="cap">Minh họa: Chỉnh sửa vài câu chữ không thay đổi bản chất “AI làm thay” → vẫn là vi phạm đạo đức học thuật.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Conclusion -->
+      <section id="conclusion" class="card section" aria-label="Kết luận buổi học">
+        <div class="section-header">
+          <h2><span class="badge-num">07</span> Kết luận buổi học</h2>
+          <p>Đạo đức học thuật thời AI nằm ở khả năng xây và tuân thủ nguyên tắc sử dụng có trách nhiệm.</p>
+        </div>
+        <div class="content">
+          <p>
+            Đạo đức học thuật trong thời đại AI không nằm ở việc cấm hay cho phép công nghệ, mà nằm ở khả năng xây dựng và tuân thủ các nguyên tắc sử dụng có trách nhiệm.
+            Bộ nguyên tắc được trình bày trong buổi học này đóng vai trò là nền tảng định hướng hành vi, giúp sinh viên sử dụng AI một cách hiệu quả,
+            minh bạch và phù hợp với mục tiêu giáo dục đại học.
+            AI chỉ thực sự có giá trị khi nó phục vụ cho sự phát triển tư duy của con người, chứ không phải khi nó thay thế tư duy đó.
+          </p>
+
+          <div class="callout">
+            <strong>Cam kết 10 giây:</strong>
+            <p style="margin:8px 0 0;">
+              “Tôi dùng AI để hỗ trợ học tập, không để thay thế tư duy. Tôi hiểu rõ, kiểm chứng và minh bạch trong mọi sản phẩm học thuật.”
+            </p>
+          </div>
+
+          <div class="cta-row">
+            <button class="btn primary" data-jump="#cover" type="button">⬆️ Về bìa</button>
+            <button class="btn" data-jump="#exercise" type="button">🧾 Xem bảng tự đánh giá</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    © <span id="year"></span> • SMART AI - HONEST LEARNING • Buổi 3 (Web Ebook HTML)
+  </footer>
+
+  <div class="fab" aria-label="Hành động nhanh">
+    <button id="toTop" title="Lên đầu trang" aria-label="Lên đầu">↑</button>
+    <button id="toToc" title="Mục lục" aria-label="Mục lục">☰</button>
+  </div>
+
+  <script>
+    // Smooth jump
+    function jumpTo(selector){
+      const el = document.querySelector(selector);
+      if(!el) return;
+      el.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+
+    // Topbar chips
+    document.querySelectorAll("[data-jump]").forEach(btn=>{
+      btn.addEventListener("click", () => jumpTo(btn.getAttribute("data-jump")));
+    });
+
+    // TOC smooth
+    document.querySelectorAll(".toc a").forEach(a=>{
+      a.addEventListener("click", (e)=>{
+        e.preventDefault();
+        jumpTo(a.getAttribute("href"));
+      });
+    });
+
+    // Reading mode
+    let reading = false;
+    const toggleBtn = document.getElementById("toggleReading");
+    toggleBtn?.addEventListener("click", ()=>{
+      reading = !reading;
+      document.body.style.lineHeight = reading ? "1.92" : "1.68";
+      document.querySelectorAll(".card").forEach(c=>{
+        c.style.background = reading ? "rgba(255,255,255,.95)" : "rgba(255,255,255,.90)";
+      });
+      toggleBtn.textContent = reading ? "🪄 Tắt chế độ đọc dễ" : "🪄 Chế độ đọc dễ";
+    });
+
+    // Print
+    document.getElementById("printBtn")?.addEventListener("click", ()=> window.print());
+
+    // Floating actions
+    document.getElementById("toTop")?.addEventListener("click", ()=> jumpTo("#cover"));
+    document.getElementById("toToc")?.addEventListener("click", ()=>{
+      const toc = document.querySelector(".toc");
+      if(!toc) return;
+      toc.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Reading progress
+    const bar = document.getElementById("progressBar");
+    function updateProgress(){
+      const doc = document.documentElement;
+      const scrollTop = doc.scrollTop || document.body.scrollTop;
+      const scrollHeight = doc.scrollHeight - doc.clientHeight;
+      const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      bar.style.width = Math.min(100, Math.max(0, pct)).toFixed(2) + "%";
+    }
+    document.addEventListener("scroll", updateProgress, {passive:true});
+    updateProgress();
+  </script>
+</body>
+</html>

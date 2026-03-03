@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SMART AI - HONEST LEARNING | Buổi 2</title>
+  <meta name="description" content="Buổi 2: Thẩm định thông tin và tư duy phản biện (SMART AI - HONEST LEARNING)" />
+
+  <style>
+    :root{
+      /* Pastel purple theme */
+      --bg: #fbf8ff;
+      --paper: rgba(255,255,255,.90);
+      --ink: #231a2e;
+      --muted: #5c4e70;
+
+      --lav-50:#f6f0ff;
+      --lav-100:#ede2ff;
+      --lav-200:#d9c7ff;
+      --lav-300:#c3a6ff;
+      --lav-400:#a97bff;
+      --lav-500:#8a55ff;
+      --lav-600:#6e36e9;
+      --lav-700:#5628b8;
+
+      --border: rgba(110, 54, 233, .16);
+      --shadow: 0 14px 36px rgba(110, 54, 233, .12);
+      --radius: 18px;
+      --maxw: 1040px;
+      --tocw: 330px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--ink);
+      background:
+        radial-gradient(900px 520px at 12% 0%, rgba(138, 85, 255, .18), transparent 60%),
+        radial-gradient(860px 480px at 92% 10%, rgba(195, 166, 255, .22), transparent 60%),
+        radial-gradient(900px 520px at 50% 95%, rgba(217, 199, 255, .22), transparent 62%),
+        linear-gradient(180deg, var(--bg), #ffffff);
+      line-height:1.68;
+      overflow-x:hidden;
+    }
+
+    a{color: var(--lav-700); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* Top bar */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(12px);
+      background: rgba(251, 248, 255, .74);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner{
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 12px 16px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 240px;
+    }
+    .logo{
+      width:36px; height:36px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--lav-400), var(--lav-600));
+      box-shadow: 0 16px 26px rgba(110, 54, 233, .22);
+      position: relative;
+      overflow:hidden;
+      flex: 0 0 auto;
+    }
+    .logo:before{
+      content:"";
+      position:absolute; inset:-30%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.92), transparent 55%),
+        radial-gradient(circle at 70% 65%, rgba(255,255,255,.55), transparent 55%);
+      transform: rotate(12deg);
+    }
+    .brand-title{display:flex; flex-direction:column; line-height:1.1}
+    .brand-title strong{font-size:13px; letter-spacing:.05em}
+    .brand-title span{font-size:12px; color:var(--muted)}
+    .nav{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:flex-end;
+      width:100%;
+    }
+    .chip{
+      padding:8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.72);
+      font-size: 12.5px;
+      color: var(--ink);
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      cursor:pointer;
+      user-select:none;
+    }
+    .chip:hover{background: rgba(255,255,255,.98); border-color: rgba(110,54,233,.25)}
+    .chip:active{transform: scale(.98)}
+    .chip.primary{
+      background: linear-gradient(135deg, rgba(195,166,255,.28), rgba(138,85,255,.14));
+      border-color: rgba(110,54,233,.26);
+    }
+
+    /* Progress bar */
+    .progress{
+      height: 2px;
+      background: rgba(110,54,233,.10);
+      position: relative;
+      overflow:hidden;
+    }
+    .progress > div{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--lav-400), var(--lav-600));
+      transition: width .08s linear;
+    }
+
+    /* Layout */
+    .wrap{
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 18px 16px 86px;
+      display:grid;
+      grid-template-columns: var(--tocw) 1fr;
+      gap: 18px;
+      align-items:start;
+    }
+    @media (max-width: 1020px){
+      .wrap{grid-template-columns: 1fr;}
+      .brand{min-width: unset;}
+    }
+
+    /* Cards */
+    .card{
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .subtle{color: var(--muted); font-size: 13.5px}
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-weight: 650;
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.76);
+      border: 1px solid var(--border);
+    }
+    .dot{
+      width:8px; height:8px; border-radius:999px;
+      background: var(--lav-500);
+      box-shadow: 0 0 0 6px rgba(138, 85, 255, .14);
+    }
+
+    /* FULL-SCREEN COVER */
+    .cover{
+      min-height: calc(100vh - 58px);
+      display:flex;
+      align-items:stretch;
+      border-radius: var(--radius);
+      overflow:hidden;
+      border: 1px solid rgba(110,54,233,.18);
+      box-shadow: var(--shadow);
+      position: relative;
+      background:
+        radial-gradient(980px 560px at 15% 10%, rgba(138,85,255,.22), transparent 62%),
+        radial-gradient(860px 520px at 92% 0%, rgba(195,166,255,.30), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.90), rgba(246,240,255,.90));
+    }
+    .cover::before{
+      content:"";
+      position:absolute; inset:-30%;
+      background:
+        radial-gradient(circle at 25% 35%, rgba(255,255,255,.65), transparent 58%),
+        radial-gradient(circle at 75% 60%, rgba(110,54,233,.14), transparent 62%);
+      transform: rotate(12deg);
+      pointer-events:none;
+    }
+    .cover-grid{
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 16px;
+      padding: 28px;
+      align-items:center;
+    }
+    @media (max-width: 980px){
+      .cover-grid{grid-template-columns: 1fr; padding: 22px;}
+      .cover{min-height: calc(92vh - 58px);}
+    }
+    .cover h1{
+      margin: 14px 0 10px;
+      font-size: clamp(30px, 3.2vw, 46px);
+      line-height: 1.1;
+      letter-spacing: .02em;
+    }
+    .cover h1 small{
+      display:block;
+      font-size: 12.5px;
+      color: var(--muted);
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .cta-row{margin-top: 16px; display:flex; gap:10px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.82);
+      cursor:pointer;
+      user-select:none;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .btn:hover{background: rgba(255,255,255,.99); border-color: rgba(110,54,233,.26)}
+    .btn:active{transform: scale(.99)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(195,166,255,.30), rgba(138,85,255,.14));
+      border-color: rgba(110,54,233,.26);
+    }
+
+    /* Illustration card */
+    .illus-card{
+      background: rgba(255,255,255,.70);
+      border: 1px solid rgba(110,54,233,.16);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 18px 30px rgba(110,54,233,.10);
+      position: relative;
+      overflow:hidden;
+    }
+    .illus-card::after{
+      content:"";
+      position:absolute; inset:-40%;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(195,166,255,.32), transparent 55%),
+        radial-gradient(circle at 70% 60%, rgba(138,85,255,.18), transparent 60%);
+      transform: rotate(-10deg);
+      pointer-events:none;
+    }
+    .illus{
+      position: relative;
+      z-index: 1;
+      width:100%;
+      height:auto;
+      display:block;
+    }
+
+    /* TOC */
+    .toc{
+      position: sticky;
+      top: 74px;
+    }
+    .toc .pad{padding: 14px}
+    .toc h3{font-size: 14px; margin: 0 0 10px}
+    .toc a{
+      display:block;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .toc a:hover{
+      background: rgba(255,255,255,.90);
+      border-color: rgba(110,54,233,.14);
+      text-decoration:none;
+    }
+    .toc .group{
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(110,54,233,.22);
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--lav-700);
+      background: rgba(138, 85, 255, .10);
+      border: 1px solid rgba(110,54,233,.16);
+      margin-right: 6px;
+    }
+
+    /* Sections */
+    main .section{scroll-margin-top: 92px}
+    .section-header{padding: 18px 18px 0}
+    .section-header h2{
+      font-size: 18px;
+      margin: 0 0 6px;
+      display:flex;
+      align-items:baseline;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .badge-num{
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      color: var(--lav-700);
+      background: rgba(138,85,255,.10);
+      border: 1px solid rgba(110,54,233,.16);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .section-header p{margin:0; color: var(--muted); font-size: 13.5px}
+    .content{padding: 10px 18px 18px}
+    .content p{margin: 10px 0}
+    .content ul{margin: 8px 0 8px 20px}
+    .content li{margin: 6px 0}
+    .hr{
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(110,54,233,.25), transparent);
+      margin: 14px 0;
+    }
+    .callout{
+      border-radius: 16px;
+      padding: 12px 12px;
+      border: 1px solid rgba(110,54,233,.18);
+      background: linear-gradient(135deg, rgba(246,240,255,.96), rgba(255,255,255,.96));
+      box-shadow: 0 14px 26px rgba(110,54,233,.08);
+      margin: 12px 0;
+    }
+    .callout strong{color: var(--lav-700)}
+
+    .grid-2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    @media (max-width: 760px){
+      .grid-2{grid-template-columns: 1fr;}
+    }
+    .mini{
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid rgba(110,54,233,.14);
+      background: rgba(255,255,255,.80);
+    }
+    .mini h4{margin:0 0 6px; font-size: 14px}
+    .mini p{margin:0; color: var(--muted); font-size: 13px}
+
+    .figure{
+      border-radius: 16px;
+      border: 1px solid rgba(110,54,233,.14);
+      background: rgba(255,255,255,.72);
+      overflow:hidden;
+      box-shadow: 0 12px 22px rgba(110,54,233,.08);
+      margin: 14px 0;
+    }
+    .figure .cap{
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      border-top: 1px solid rgba(110,54,233,.10);
+      background: rgba(246,240,255,.55);
+    }
+    .figure svg{width:100%; height:auto; display:block}
+
+    /* Collapsible */
+    details{
+      border: 1px solid rgba(110,54,233,.14);
+      border-radius: 16px;
+      background: rgba(255,255,255,.78);
+      padding: 10px 12px;
+      margin: 12px 0;
+    }
+    summary{
+      cursor:pointer;
+      font-weight: 800;
+      color: var(--lav-700);
+      list-style: none;
+    }
+    summary::-webkit-details-marker{display:none}
+    details .subtle{margin-top:6px}
+
+    /* Footer */
+    footer{
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+      color: var(--muted);
+      font-size: 12.5px;
+      text-align:center;
+    }
+
+    /* Floating actions */
+    .fab{
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      z-index:70;
+    }
+    .fab button{
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      border: 1px solid rgba(110,54,233,.22);
+      background: rgba(255,255,255,.84);
+      box-shadow: 0 14px 24px rgba(110,54,233,.14);
+      cursor:pointer;
+      font-size: 18px;
+      color: var(--ink);
+    }
+    .fab button:hover{background: rgba(255,255,255,.99)}
+  </style>
+</head>
+
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="brand-title">
+          <strong>SMART AI - HONEST LEARNING</strong>
+          <span>Ebook • Buổi 2</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Điều hướng nhanh">
+        <span class="chip primary" data-jump="#cover">Bìa</span>
+        <span class="chip" data-jump="#disclaimer">Miễn trừ</span>
+        <span class="chip" data-jump="#overview">Tổng quan</span>
+        <span class="chip" data-jump="#tools">4 bước</span>
+        <span class="chip" data-jump="#action">Bài tập</span>
+      </nav>
+    </div>
+    <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+  </header>
+
+  <div class="wrap">
+    <!-- TOC -->
+    <aside class="toc card" aria-label="Mục lục">
+      <div class="pad">
+        <h3>Mục lục</h3>
+
+        <a href="#cover">01 • Bìa ebook</a>
+        <a href="#disclaimer">02 • Tuyên bố miễn trừ trách nhiệm</a>
+
+        <div class="group">
+          <a href="#overview">03 • Buổi 2: Thẩm định thông tin và tư duy phản biện</a>
+          <a href="#goals">3.1 • Mục tiêu buổi học</a>
+          <a href="#achilles">3.2 • Nhận diện "Gót chân Achilles" của AI</a>
+          <a href="#hallucination">3.2.1 • Ảo giác (Hallucination)</a>
+          <a href="#bias">3.2.2 • Thiên lệch (Bias)</a>
+          <a href="#cutoff">3.2.3 • Điểm cắt kiến thức (Knowledge Cutoff)</a>
+
+          <a href="#tools">04 • Bộ công cụ "Thẩm định 4 bước"</a>
+          <a href="#prompting">05 • Rèn luyện Tư duy phản biện qua Kỹ thuật "Prompting"</a>
+          <a href="#case">06 • Phân tích tình huống thực tế (Case Studies)</a>
+          <a href="#action">07 • Bài tập thực hành (Action Plan)</a>
+        </div>
+
+        <div class="group subtle">
+          <div style="padding:8px 10px">
+            <span class="pill">Tone</span> Tím nhạt (pastel)<br/>
+            <span class="pill">UI</span> Bìa full màn hình + minh họa<br/>
+            <span class="pill">Tip</span> Ctrl/Cmd + P để lưu PDF
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main aria-label="Nội dung ebook">
+      <!-- Cover -->
+      <section id="cover" class="cover section" aria-label="Bìa ebook">
+        <div class="cover-grid">
+          <div>
+            <div class="kicker"><span class="dot"></span> Thẩm định thông tin • Tư duy phản biện • Kiểm chứng cuối cùng</div>
+
+            <h1>
+              <small>SMART AI • HONEST LEARNING</small>
+              Buổi 2: Thẩm định thông tin và tư duy phản biện
+            </h1>
+
+            <p class="subtle" style="font-size:14px;">
+              Trọng tâm buổi học: nhận diện 3 “gót chân Achilles” của AI và luyện quy trình thẩm định để xác thực thông tin.
+            </p>
+
+            <div class="cta-row">
+              <button class="btn primary" data-jump="#disclaimer" type="button">🚀 Bắt đầu đọc</button>
+              <button class="btn" id="toggleReading" type="button">🪄 Chế độ đọc dễ</button>
+              <button class="btn" id="printBtn" type="button">🖨️ In / Lưu PDF</button>
+            </div>
+
+            <div class="callout" style="margin-top:16px;">
+              <strong>Điểm nhấn buổi 2:</strong>
+              <div class="subtle" style="margin-top:6px;">
+                Ảo giác • Thiên lệch • Điểm cắt kiến thức → xử lý bằng “Thẩm định 4 bước” + Prompt phản biện.
+              </div>
+            </div>
+          </div>
+
+          <div class="illus-card" aria-label="Minh họa bìa">
+            <!-- Inline SVG illustration -->
+            <svg class="illus" viewBox="0 0 520 420" role="img" aria-label="Minh họa thẩm định thông tin">
+              <defs>
+                <linearGradient id="pg1" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#c3a6ff" stop-opacity=".95"/>
+                  <stop offset="1" stop-color="#6e36e9" stop-opacity=".9"/>
+                </linearGradient>
+                <linearGradient id="pg2" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".93"/>
+                  <stop offset="1" stop-color="#f6f0ff" stop-opacity=".93"/>
+                </linearGradient>
+                <filter id="psh" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#6e36e9" flood-opacity=".18"/>
+                </filter>
+              </defs>
+
+              <!-- Background blobs -->
+              <path d="M90,90 C150,10 270,10 330,80 C390,150 470,140 470,220 C470,300 400,360 320,360 C240,360 190,420 120,380 C50,340 20,250 40,180 C60,120 60,120 90,90 Z"
+                    fill="url(#pg1)" opacity=".18"/>
+              <circle cx="410" cy="92" r="58" fill="#c3a6ff" opacity=".25"/>
+              <circle cx="110" cy="300" r="70" fill="#8a55ff" opacity=".16"/>
+
+              <!-- Card: document -->
+              <g filter="url(#psh)">
+                <rect x="120" y="140" width="290" height="200" rx="18" fill="url(#pg2)" stroke="#d9c7ff"/>
+                <rect x="150" y="170" width="230" height="16" rx="8" fill="#ede2ff"/>
+                <rect x="150" y="198" width="190" height="12" rx="6" fill="#f6f0ff"/>
+                <rect x="150" y="220" width="220" height="12" rx="6" fill="#f6f0ff"/>
+                <rect x="150" y="242" width="170" height="12" rx="6" fill="#f6f0ff"/>
+                <circle cx="360" cy="282" r="26" fill="#c3a6ff" opacity=".35"/>
+                <path d="M348 282 L358 292 L375 270" fill="none" stroke="#6e36e9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+
+              <!-- Magnifier -->
+              <g filter="url(#psh)">
+                <circle cx="120" cy="140" r="44" fill="#ffffff" opacity=".92" stroke="#d9c7ff"/>
+                <circle cx="120" cy="140" r="26" fill="#f6f0ff" stroke="#d9c7ff"/>
+                <path d="M146 166 L175 195" stroke="#6e36e9" stroke-width="6" stroke-linecap="round"/>
+              </g>
+
+              <!-- AI bubble -->
+              <g filter="url(#psh)">
+                <rect x="350" y="92" width="130" height="90" rx="16" fill="#ffffff" opacity=".92" stroke="#d9c7ff"/>
+                <text x="415" y="140" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-weight="900" font-size="22" fill="#5628b8">AI</text>
+                <path d="M395 182 L420 182 L408 202 Z" fill="#ffffff" stroke="#d9c7ff"/>
+              </g>
+
+              <text x="260" y="410" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="12.5" fill="#5c4e70">
+                Kiểm chứng • Đối chiếu • Đối chất • Xác minh
+              </text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Disclaimer -->
+      <section id="disclaimer" class="card section" aria-label="Tuyên bố miễn trừ">
+        <div class="section-header">
+          <h2><span class="badge-num">02</span> Tuyên bố miễn trừ trách nhiệm</h2>
+          <p>Vui lòng đọc kỹ trước khi sử dụng nội dung.</p>
+        </div>
+        <div class="content">
+          <div class="callout">
+            <strong>Tuyên bố:</strong>
+            <p style="margin:8px 0 0;">
+              “Nội dung bài giảng mang tính chất tham khảo. Công nghệ AI thay đổi liên tục và tác giả không chịu trách nhiệm về các sai số của AI trong tương lai.
+              Người dùng cần giữ vai trò là <strong>“người kiểm chứng cuối cùng”</strong>.”
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Overview -->
+      <section id="overview" class="card section" aria-label="Tổng quan buổi 2">
+        <div class="section-header">
+          <h2><span class="badge-num">03</span> Buổi 2: Thẩm định thông tin và tư duy phản biện</h2>
+          <p>Buổi học tập trung vào rủi ro sai lệch và cách xác thực thông tin.</p>
+        </div>
+        <div class="content">
+          <div class="figure" aria-label="Minh họa: bản đồ buổi học">
+            <svg viewBox="0 0 920 250" role="img" aria-label="Bản đồ buổi 2">
+              <rect x="0" y="0" width="920" height="250" fill="#ffffff" opacity=".76"/>
+              <g font-family="ui-sans-serif, system-ui">
+                <rect x="44" y="66" width="220" height="118" rx="18" fill="#f6f0ff" stroke="#d9c7ff"/>
+                <text x="154" y="106" text-anchor="middle" font-size="14" font-weight="900" fill="#5628b8">3 gót chân</text>
+                <text x="154" y="130" text-anchor="middle" font-size="12.5" fill="#5c4e70">Ảo giác • Thiên lệch</text>
+                <text x="154" y="152" text-anchor="middle" font-size="12.5" fill="#5c4e70">Điểm cắt kiến thức</text>
+
+                <rect x="350" y="66" width="220" height="118" rx="18" fill="#ffffff" stroke="#d9c7ff"/>
+                <text x="460" y="106" text-anchor="middle" font-size="14" font-weight="900" fill="#5628b8">Thẩm định 4 bước</text>
+                <text x="460" y="130" text-anchor="middle" font-size="12.5" fill="#5c4e70">Cross-check • Tone</text>
+                <text x="460" y="152" text-anchor="middle" font-size="12.5" fill="#5c4e70">Prompt • Fact-check</text>
+
+                <rect x="656" y="66" width="220" height="118" rx="18" fill="#f6f0ff" stroke="#d9c7ff"/>
+                <text x="766" y="106" text-anchor="middle" font-size="14" font-weight="900" fill="#5628b8">Prompting phản biện</text>
+                <text x="766" y="130" text-anchor="middle" font-size="12.5" fill="#5c4e70">Devil’s Advocate</text>
+                <text x="766" y="152" text-anchor="middle" font-size="12.5" fill="#5c4e70">Chain of Thought • Đối chất</text>
+
+                <path d="M264 125 H340" stroke="#d9c7ff" stroke-width="5" stroke-linecap="round"/>
+                <path d="M570 125 H650" stroke="#d9c7ff" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="302" cy="125" r="7" fill="#8a55ff" opacity=".85"/>
+                <circle cx="610" cy="125" r="7" fill="#8a55ff" opacity=".85"/>
+              </g>
+            </svg>
+            <div class="cap">Minh họa: Buổi 2 đi từ “lỗi sai” → “quy trình thẩm định” → “kỹ thuật Prompt phản biện”.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Goals -->
+      <section id="goals" class="card section" aria-label="Mục tiêu buổi học">
+        <div class="section-header">
+          <h2><span class="badge-num">3.1</span> Mục tiêu buổi học</h2>
+          <p>Những điều bạn cần đạt được sau buổi học.</p>
+        </div>
+        <div class="content">
+          <ul>
+            <li>Nhận diện 3 "gót chân Achilles" của AI là Ảo giác, Thiên lệch và Điểm cắt kiến thức.</li>
+            <li>Áp dụng quy trình Thẩm định 4 bước và kỹ thuật Prompt phản biện để xác thực thông tin.</li>
+            <li>Thành thạo các bước thẩm định thông tin thông qua các bài tập thực hành</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Achilles -->
+      <section id="achilles" class="card section" aria-label='Nhận diện "Gót chân Achilles" của AI'>
+        <div class="section-header">
+          <h2><span class="badge-num">3.2</span> Nhận diện "Gót chân Achilles" của AI</h2>
+          <p>Trước khi phản biện, cần hiểu bản chất kỹ thuật dẫn đến lỗi sai của AI.</p>
+        </div>
+        <div class="content">
+          <p>Trước khi phản biện, chúng ta cần hiểu bản chất kỹ thuật dẫn đến lỗi sai của AI.</p>
+
+          <div class="grid-2">
+            <div class="mini">
+              <h4>🧠 Ảo giác</h4>
+              <p>Thông tin trông rất chuyên nghiệp nhưng hoàn toàn không có thực.</p>
+            </div>
+            <div class="mini">
+              <h4>⚖️ Thiên lệch</h4>
+              <p>AI mang “định kiến” từ dữ liệu và có thể khuếch đại định kiến xã hội.</p>
+            </div>
+          </div>
+
+          <div class="mini" style="margin-top:12px;">
+            <h4>⏳ Điểm cắt kiến thức</h4>
+            <p>AI bị giới hạn bởi thời điểm nó kết thúc quá trình học tập.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hallucination -->
+      <section id="hallucination" class="card section" aria-label="Ảo giác (Hallucination)">
+        <div class="section-header">
+          <h2><span class="badge-num">3.2.1</span> Ảo giác (Hallucination)</h2>
+          <p>AI có thể tạo ra “câu trả lời nghe rất đúng” nhưng sai hoàn toàn.</p>
+        </div>
+        <div class="content">
+          <p>AI không hoạt động như một cuốn từ điển hay một bộ não hiểu biết thực thụ; nó hoạt động như một "Máy dự báo xác suất" cực kỳ thông minh.</p>
+          <ul>
+            <li><strong>Cơ chế dự báo xác suất:</strong> Thay vì thực sự hiểu kiến thức, AI sử dụng dữ liệu khổng lồ để học quy luật ngôn ngữ. Nó gán "ý nghĩa" thống kê cho các từ dựa trên tần suất chúng xuất hiện cùng nhau.</li>
+            <li><strong>Sai số thống kê:</strong> Khi nhận được yêu cầu (prompt), AI tính toán để tìm ra tập hợp từ ngữ "có vẻ đúng" nhất về mặt xác suất. Đôi khi, xác suất này dẫn đến một kết quả hoàn toàn sai lệch nhưng lại được trình bày bằng giọng văn cực kỳ quyết đoán.</li>
+            <li><strong>Sự cộng hưởng sai lệch từ Internet:</strong> AI học từ mọi nguồn trên mạng, bao gồm cả các bài viết châm biếm, giả tưởng hoặc tin đồn. Do đó, nó có thể biến một câu chuyện hư cấu thành một "sự thật" hiển nhiên.</li>
+          </ul>
+
+          <div class="callout">
+            <strong>Ví dụ:</strong>
+            <p style="margin:8px 0 0;">
+              Nếu bạn yêu cầu AI: "Hãy liệt kê các bài báo khoa học của Giáo sư Nguyễn Văn A về lĩnh vực X".
+              Nếu Giáo sư A không có bài báo nào về X, AI có thể tự tạo ra một danh sách với tên bài báo nghe rất kêu, định dạng đúng chuẩn học thuật,
+              thậm chí bịa ra cả tên tạp chí và năm xuất bản. Đây chính là "Ảo giác" – thông tin trông rất chuyên nghiệp nhưng hoàn toàn không có thực.
+            </p>
+          </div>
+
+          <div class="figure" aria-label="Minh họa ảo giác">
+            <svg viewBox="0 0 920 240" role="img" aria-label="AI có thể bịa nguồn">
+              <rect x="0" y="0" width="920" height="240" fill="#ffffff" opacity=".76"/>
+              <g font-family="ui-sans-serif, system-ui">
+                <rect x="60" y="56" width="360" height="128" rx="18" fill="#f6f0ff" stroke="#d9c7ff"/>
+                <text x="92" y="92" font-size="15" font-weight="900" fill="#5628b8">AI trả lời</text>
+                <rect x="92" y="106" width="300" height="12" rx="6" fill="#ede2ff"/>
+                <rect x="92" y="128" width="260" height="12" rx="6" fill="#f6f0ff"/>
+                <rect x="92" y="150" width="290" height="12" rx="6" fill="#f6f0ff"/>
+                <text x="92" y="178" font-size="12.5" fill="#5c4e70">“Nghe đúng”, nhưng có thể… bịa</text>
+
+                <rect x="500" y="56" width="360" height="128" rx="18" fill="#ffffff" stroke="#d9c7ff"/>
+                <text x="532" y="92" font-size="15" font-weight="900" fill="#5628b8">Bạn kiểm chứng</text>
+                <text x="532" y="122" font-size="12.5" fill="#5c4e70">Copy tên tài liệu → Google/Scholar</text>
+                <text x="532" y="146" font-size="12.5" fill="#5c4e70">Không tìm thấy → nghi ảo giác</text>
+                <circle cx="820" cy="146" r="22" fill="#8a55ff" opacity=".16"/>
+                <path d="M808 146 L818 156 L836 134" fill="none" stroke="#6e36e9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <path d="M420 120 H500" stroke="#d9c7ff" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="460" cy="120" r="7" fill="#8a55ff" opacity=".85"/>
+              </g>
+            </svg>
+            <div class="cap">Minh họa: “Ảo giác” thường bị phát hiện khi đối chiếu tên tài liệu/nguồn và không tìm thấy kết quả trùng khớp.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bias -->
+      <section id="bias" class="card section" aria-label="Thiên lệch (Bias)">
+        <div class="section-header">
+          <h2><span class="badge-num">3.2.2</span> Thiên lệch (Bias)</h2>
+          <p>AI mang “định kiến” từ dữ liệu và cách chọn thông tin.</p>
+        </div>
+        <div class="content">
+          <p>AI không có tư tưởng riêng, nhưng nó lại mang trong mình "định kiến" của chính những dữ liệu mà con người cung cấp cho nó.</p>
+          <ul>
+            <li><strong>Dữ liệu đào tạo thiếu đa dạng:</strong> Nếu dữ liệu đầu vào chủ yếu đến từ một nền văn hóa, một giới tính hoặc một tầng lớp nhất định, AI sẽ coi đó là "chuẩn mực" và bỏ qua các góc nhìn khác.</li>
+            <li><strong>Khuếch đại định kiến xã hội:</strong> AI thường "nhại lại" và thậm chí làm trầm trọng hơn những định kiến vốn có. Nếu trong các văn bản đào tạo, "Lãnh đạo" thường đi kèm với hình ảnh nam giới, AI sẽ có xu hướng mặc định vai trò đó cho nam giới trong các phản hồi sau này.</li>
+            <li><strong>Sự giới hạn của bộ lọc:</strong> Dù các nhà phát triển đã nỗ lực cài đặt các bộ lọc đạo đức, nhưng thiên lệch vẫn len lỏi trong cách AI lựa chọn từ ngữ hoặc sắp xếp thứ tự ưu tiên của thông tin.</li>
+          </ul>
+
+          <div class="callout">
+            <strong>Ví dụ:</strong>
+            <p style="margin:8px 0 0;">
+              Khi yêu cầu AI: "Hãy viết một kịch bản về một buổi họp ban điều hành". Bạn có thể nhận thấy AI tự động gán tên nam giới cho vị trí Giám đốc
+              và tên nữ giới cho vị trí Thư ký. Đây là sự phản chiếu định kiến giới tính tồn tại trong dữ liệu văn bản cũ mà AI đã học được.
+            </p>
+          </div>
+
+          <div class="figure" aria-label="Minh họa thiên lệch">
+            <svg viewBox="0 0 920 240" role="img" aria-label="Thiên lệch từ dữ liệu">
+              <rect x="0" y="0" width="920" height="240" fill="#ffffff" opacity=".76"/>
+              <g font-family="ui-sans-serif, system-ui">
+                <rect x="60" y="56" width="360" height="128" rx="18" fill="#ffffff" stroke="#d9c7ff"/>
+                <text x="92" y="92" font-size="15" font-weight="900" fill="#5628b8">Dữ liệu đầu vào</text>
+                <text x="92" y="122" font-size="12.5" fill="#5c4e70">Thiếu đa dạng → “chuẩn mực” lệch</text>
+                <rect x="92" y="140" width="220" height="10" rx="5" fill="#ede2ff"/>
+                <rect x="92" y="158" width="280" height="10" rx="5" fill="#f6f0ff"/>
+
+                <rect x="500" y="56" width="360" height="128" rx="18" fill="#f6f0ff" stroke="#d9c7ff"/>
+                <text x="532" y="92" font-size="15" font-weight="900" fill="#5628b8">Phản hồi của AI</text>
+                <text x="532" y="122" font-size="12.5" fill="#5c4e70">Khuếch đại định kiến</text>
+                <circle cx="820" cy="146" r="22" fill="#8a55ff" opacity=".14"/>
+                <path d="M810 136 L830 156 M830 136 L810 156" stroke="#6e36e9" stroke-width="4" stroke-linecap="round"/>
+
+                <path d="M420 120 H500" stroke="#d9c7ff" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="460" cy="120" r="7" fill="#8a55ff" opacity=".85"/>
+              </g>
+            </svg>
+            <div class="cap">Minh họa: Thiên lệch thường đến từ dữ liệu thiếu đa dạng và cách AI ưu tiên thông tin.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cutoff -->
+      <section id="cutoff" class="card section" aria-label="Điểm cắt kiến thức (Knowledge Cutoff)">
+        <div class="section-header">
+          <h2><span class="badge-num">3.2.3</span> Điểm cắt kiến thức (Knowledge Cutoff)</h2>
+          <p>AI bị giới hạn bởi thời điểm nó kết thúc quá trình học tập.</p>
+        </div>
+        <div class="content">
+          <p>AI bị giới hạn bởi thời điểm nó kết thúc quá trình học tập.</p>
+          <ul>
+            <li><strong>Phụ thuộc vào tập dữ liệu cố định:</strong> AI không "tự lớn lên" mỗi ngày theo dòng sự kiện. Nó giống như một học sinh đã học xong toàn bộ thư viện vào năm 2023 và từ đó không đọc thêm tờ báo nào nữa.</li>
+            <li><strong>Khái niệm Knowledge Cutoff (Điểm cắt kiến thức):</strong> Mỗi mô hình AI đều có một cột mốc thời gian cuối cùng mà nó nhận dữ liệu. Việc tái đào tạo một mô hình cực kỳ đắt đỏ, nên AI sẽ thường xuyên "mù tịt" về những gì vừa diễn ra sáng nay trừ khi nó có tính năng truy cập web thời gian thực.</li>
+          </ul>
+
+          <div class="callout">
+            <strong>Ví dụ:</strong>
+            <p style="margin:8px 0 0;">
+              Nếu bạn hỏi một mô hình AI có điểm cắt dữ liệu vào tháng 1/2024 về "Kết quả kỳ thi Olympic vừa qua", nó có thể trả lời sai hoặc khẳng định sự kiện đó chưa diễn ra.
+              Nếu không chú ý đến mốc thời gian, bạn sẽ sử dụng những số liệu kinh tế hoặc luật pháp đã hết hiệu lực, dẫn đến những sai lầm nghiêm trọng trong công việc.
+            </p>
+          </div>
+
+          <div class="figure" aria-label="Minh họa điểm cắt kiến thức">
+            <svg viewBox="0 0 920 240" role="img" aria-label="Timeline knowledge cutoff">
+              <rect x="0" y="0" width="920" height="240" fill="#ffffff" opacity=".76"/>
+              <g font-family="ui-sans-serif, system-ui">
+                <text x="60" y="72" font-size="15" font-weight="900" fill="#5628b8">Timeline kiến thức</text>
+                <line x1="60" y1="130" x2="860" y2="130" stroke="#d9c7ff" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="220" cy="130" r="10" fill="#8a55ff" opacity=".75"/>
+                <text x="220" y="160" text-anchor="middle" font-size="12.5" fill="#5c4e70">2023</text>
+
+                <circle cx="420" cy="130" r="10" fill="#8a55ff" opacity=".75"/>
+                <text x="420" y="160" text-anchor="middle" font-size="12.5" fill="#5c4e70">01/2024</text>
+
+                <rect x="450" y="92" width="180" height="30" rx="15" fill="#f6f0ff" stroke="#d9c7ff"/>
+                <text x="540" y="112" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5628b8">Knowledge Cutoff</text>
+
+                <circle cx="720" cy="130" r="10" fill="#c3a6ff" opacity=".55"/>
+                <text x="720" y="160" text-anchor="middle" font-size="12.5" fill="#5c4e70">Sự kiện mới</text>
+
+                <path d="M640 96 C700 70, 760 70, 820 96" fill="none" stroke="#ede2ff" stroke-width="4" stroke-linecap="round"/>
+                <text x="730" y="74" text-anchor="middle" font-size="12.5" fill="#5c4e70">AI có thể “mù tịt”</text>
+              </g>
+            </svg>
+            <div class="cap">Minh họa: Nếu câu hỏi nằm sau điểm cắt dữ liệu, AI có thể trả lời sai hoặc khẳng định sự kiện chưa diễn ra.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-step verification -->
+      <section id="tools" class="card section" aria-label='Bộ công cụ "Thẩm định 4 bước"'>
+        <div class="section-header">
+          <h2><span class="badge-num">04</span> Bộ công cụ "Thẩm định 4 bước" (The 4-Step Verification)</h2>
+          <p>Quy trình thực chiến để kiểm chứng câu trả lời của AI.</p>
+        </div>
+        <div class="content">
+          <details open>
+            <summary>Bước 1: Đối chiếu chéo (Cross-check)</summary>
+            <div class="subtle">
+              <ul>
+                <li><strong>Yêu cầu nguồn cụ thể:</strong> Thay vì hỏi chung chung, hãy dùng lệnh: "Hãy cung cấp link bài báo hoặc tên tài liệu cụ thể mà bạn dùng để đưa ra số liệu này".</li>
+                <li><strong>Xác minh sự tồn tại:</strong> AI có thể bịa ra một cái tên tác giả nghe rất kêu hoặc một đường link trông có vẻ đúng. Bạn phải copy tên tài liệu đó và dán lên Google. Nếu không tìm thấy kết quả trùng khớp, đó là Ảo giác (Hallucination).</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Bước 2: Phân tích giọng văn (Tone Analysis)</summary>
+            <div class="subtle">
+              <p>Thông tin khách quan thường có sắc thái trung lập. Hãy cảnh giác nếu phản hồi của AI có các dấu hiệu sau:</p>
+              <ul>
+                <li><strong>Khẳng định quá mức:</strong> Sử dụng các từ tuyệt đối như "Chắc chắn 100%", "Duy nhất", "Không thể sai sót". Thực tế, các báo cáo khoa học luôn có biên độ sai số.</li>
+                <li><strong>Tính cảm tính:</strong> Văn phong mang tính thuyết phục, lôi kéo hoặc sử dụng nhiều tính từ biểu cảm thay vì số liệu khô khan.</li>
+                <li><strong>Câu hỏi tự vấn:</strong> Tự hỏi bản thân: "Liệu đoạn văn này đang cung cấp sự thật hay đang cố gắng làm hài lòng kỳ vọng của mình?".</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Bước 3: Sử dụng "Prompt kiểm chứng"</summary>
+            <div class="subtle">
+              <p>Đây là kỹ thuật dùng chính sức mạnh trí tuệ nhân tạo để tự soi lỗi của nó. Sau khi AI trả lời, hãy gửi thêm một Prompt phụ:</p>
+              <ul>
+                <li>Mẫu Prompt 1: "Bây giờ, hãy đóng vai một chuyên gia phản biện. Hãy tìm ra 3 điểm yếu hoặc thiếu chính xác trong câu trả lời bạn vừa đưa ra."</li>
+                <li>Mẫu Prompt 2: "Tại sao lập luận này có thể sai trong bối cảnh thực tế tại Việt Nam?"</li>
+                <li>Mẫu Prompt 3: "Cung cấp các quan điểm trái chiều (counter-arguments) về vấn đề này."</li>
+              </ul>
+              <p><strong>Lưu ý:</strong> Khi bị "ép" phải tìm lỗi, AI thường sẽ rà soát lại logic và thừa nhận những điểm nó đã tự suy diễn.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Bước 4: Xác minh thực tế (Fact-check)</summary>
+            <div class="subtle">
+              <ul>
+                <li><strong>Sử dụng công cụ chuyên biệt:</strong> Sử dụng Google Search, Google schoolar (để lấy nguồn sơ cấp) hoặc các trang web Fact-check uy tín (như FactCheck.org hoặc chuyên mục Kiểm chứng của các báo lớn).</li>
+                <li><strong>Tham chiếu chuyên gia:</strong> Đối với các quyết định quan trọng (tài chính, sức khỏe, pháp luật), thông tin từ AI chỉ được coi là tham khảo. Quyết định cuối cùng phải dựa trên văn bản pháp lý hoặc tư vấn từ người có chuyên môn.</li>
+              </ul>
+            </div>
+          </details>
+
+          <div class="figure" aria-label="Minh họa 4 bước">
+            <svg viewBox="0 0 920 260" role="img" aria-label="4-step verification flow">
+              <rect x="0" y="0" width="920" height="260" fill="#ffffff" opacity=".76"/>
+              <g font-family="ui-sans-serif, system-ui">
+                <rect x="50" y="82" width="190" height="96" rx="18" fill="#f6f0ff" stroke="#d9c7ff"/>
+                <text x="145" y="122" text-anchor="middle" font-size="14" font-weight="900" fill="#5628b8">1. Cross-check</text>
+                <text x="145" y="146" text-anchor="middle" font-size="12.5" fill="#5c4e70">Nguồn cụ thể</text>
+
+                <rect x="270" y="82" width="190" height="96" rx="18" fill="#ffffff" stroke="#d9c7ff"/>
+                <text x="365" y="122" text-anchor="middle" font-size="14" font-weight="900" fill="#5628b8">2. Tone</text>
+                <text x="365" y="146" text-anchor="middle" font-size="12.5" fill="#5c4e70">Giọng văn</text>
+
+                <rect x="490" y="82" width="190" height="96" rx="18" fill="#f6f0ff" stroke="#d9c7ff"/>
+                <text x="585" y="122" text-anchor="middle" font-size="14" font-weight="900" fill="#5628b8">3. Prompt</text>
+                <text x="585" y="146" text-anchor="middle" font-size="12.5" fill="#5c4e70">Tự soi lỗi</text>
+
+                <rect x="710" y="82" width="190" height="96" rx="18" fill="#ffffff" stroke="#d9c7ff"/>
+                <text x="805" y="122" text-anchor="middle" font-size="14" font-weight="900" fill="#5628b8">4. Fact-check</text>
+                <text x="805" y="146" text-anchor="middle" font-size="12.5" fill="#5c4e70">Xác minh</text>
+
+                <path d="M240 130 H270" stroke="#d9c7ff" stroke-width="5" stroke-linecap="round"/>
+                <path d="M460 130 H490" stroke="#d9c7ff" stroke-width="5" stroke-linecap="round"/>
+                <path d="M680 130 H710" stroke="#d9c7ff" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="255" cy="130" r="7" fill="#8a55ff" opacity=".85"/>
+                <circle cx="475" cy="130" r="7" fill="#8a55ff" opacity=".85"/>
+                <circle cx="695" cy="130" r="7" fill="#8a55ff" opacity=".85"/>
+              </g>
+            </svg>
+            <div class="cap">Minh họa: 4 bước kết hợp giúp lọc Ảo giác, nhận diện thiên lệch và tránh lỗi do điểm cắt kiến thức.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Prompting techniques -->
+      <section id="prompting" class="card section" aria-label='Rèn luyện Tư duy phản biện qua Kỹ thuật "Prompting"'>
+        <div class="section-header">
+          <h2><span class="badge-num">05</span> Rèn luyện Tư duy phản biện qua Kỹ thuật "Prompting"</h2>
+          <p>Đặt câu hỏi để AI bộc lộ sơ hở qua 3 kỹ thuật chính.</p>
+        </div>
+        <div class="content">
+          <details open>
+            <summary>4.1 Kỹ thuật Devil’s Advocate (Luật sư của Quỷ)</summary>
+            <div class="subtle">
+              <p><strong>Mục tiêu:</strong> Phá vỡ sự thiên lệch (bias) và cái bẫy "đồng thuận" của AI. AI thường có xu hướng trả lời theo cách làm hài lòng người dùng hoặc đi theo số đông.</p>
+              <p><strong>Cách hoạt động:</strong> Bạn yêu cầu AI đóng vai một người phản biện gay gắt hoặc một người có quan điểm đối lập hoàn toàn với nội dung vừa đưa ra.</p>
+              <p><strong>Lợi ích:</strong> Giúp bạn nhìn thấy những rủi ro, lỗ hổng hoặc các góc khuất mà một câu trả lời xuôi chiều thường bỏ qua.</p>
+              <div class="callout">
+                <strong>Mẫu Prompt thực chiến:</strong>
+                <p style="margin:8px 0 0;">
+                  "Tôi đang viết bài tiểu luận về chủ đề [Tên chủ đề] với luận điểm chính là [Nêu luận điểm của bạn]. Bạn vừa đưa ra các lập luận ủng hộ tôi. Bây giờ, hãy đóng vai một giáo sư có quan điểm đối lập hoàn toàn. Hãy đưa ra 5 lý do mạnh mẽ nhất giải thích tại sao luận điểm của tôi là sai lầm, thiếu sót hoặc không khả thi trong thực tế."
+                </p>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>4.2. Kỹ thuật Chain of Thought (Chuỗi tư duy)</summary>
+            <div class="subtle">
+              <p><strong>Mục tiêu:</strong> Kiểm tra tính logic và sự nhất quán. AI đôi khi đưa ra kết luận đúng nhưng quá trình lập luận bên dưới lại sai (hoặc ngược lại).</p>
+              <p><strong>Cách hoạt động:</strong> Thay vì chỉ hỏi kết quả cuối cùng, bạn yêu cầu AI "suy nghĩ từng bước một" (Step-by-step reasoning).</p>
+              <p><strong>Lợi ích:</strong> Khi AI trình bày từng bước, bạn sẽ dễ dàng nhận ra "mắt xích" nào bị hỏng, con số nào bị nhảy vọt hoặc luận điểm nào không có căn cứ.</p>
+              <div class="callout">
+                <strong>Mẫu Prompt thực chiến:</strong>
+                <p style="margin:8px 0 0;">
+                  "Tôi đang xây dựng cấu trúc lập luận cho bài tiểu luận về [Chủ đề X]. Đừng đưa ra kết quả cuối cùng ngay lập tức. Hãy trình bày chi tiết từng bước lập luận (Step-by-step): Bắt đầu từ việc xác định vấn đề, lựa chọn bằng chứng/số liệu, và giải thích logic dẫn dắt từ bằng chứng đó đến kết luận tiếp theo là gì. Tại sao bạn lại chọn hướng tiếp cận này?"
+                </p>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>4.3. Kỹ thuật Cross-Examination (Đối chất)</summary>
+            <div class="subtle">
+              <p><strong>Bước 1: Khai thác góc nhìn thuận (The Pro-Side)</strong></p>
+              <p>Hỏi AI lập luận ủng hộ một quan điểm cụ thể.</p>
+              <p><em>Ví dụ:</em>  "Tôi đang viết tiểu luận ủng hộ việc [Chủ đề X, ví dụ: Chuyển đổi hoàn toàn sang giáo dục trực tuyến]. Hãy đưa ra 5 lập luận khoa học và lợi ích mạnh mẽ nhất để chứng minh quan điểm này là đúng đắn."</p>
+
+              <p><strong>Bước 2: Khai thác góc nhìn nghịch (The Con-Side)</strong></p>
+              <p>Hỏi AI lập luận ủng hộ quan điểm đối lập hoàn toàn.</p>
+              <p><em>Ví dụ:</em> "Bây giờ, hãy đóng vai một chuyên gia giáo dục truyền thống, người tin rằng trường học trực tiếp là không thể thay thế. Hãy đưa ra 5 phản biện sắc bén nhất để bác bỏ quan điểm trên, chỉ ra rằng giáo dục trực tuyến chỉ là giải pháp tạm thời và thiếu tính kết nối nhân văn."</p>
+
+              <p><strong>Bước 3: Đối chất (The Confrontation)</strong></p>
+              <p>Đưa cả hai kết quả vào và yêu cầu AI tự giải quyết mâu thuẫn hoặc chọn phe dựa trên dữ liệu khách quan nhất.</p>
+              <p><em>Ví dụ:</em> "Ở trên bạn nói [Quan điểm A], nhưng ở dưới bạn lại nói [Quan điểm B]. Dựa trên các nghiên cứu thực tế từ năm 2024-2025, đâu mới là sự thật? Đừng trả lời kiểu 'tùy trường hợp', hãy phân tích mâu thuẫn trong chính lập luận của bạn và đưa ra kết luận xác đáng nhất."</p>
+            </div>
+          </details>
+
+          <div class="figure" aria-label="Minh họa prompting">
+            <svg viewBox="0 0 920 250" role="img" aria-label="Prompting to expose flaws">
+              <rect x="0" y="0" width="920" height="250" fill="#ffffff" opacity=".76"/>
+              <g font-family="ui-sans-serif, system-ui">
+                <rect x="60" y="70" width="240" height="110" rx="18" fill="#f6f0ff" stroke="#d9c7ff"/>
+                <text x="180" y="110" text-anchor="middle" font-size="14" font-weight="900" fill="#5628b8">Devil’s Advocate</text>
+                <text x="180" y="136" text-anchor="middle" font-size="12.5" fill="#5c4e70">Ép phản biện</text>
+
+                <rect x="340" y="70" width="240" height="110" rx="18" fill="#ffffff" stroke="#d9c7ff"/>
+                <text x="460" y="110" text-anchor="middle" font-size="14" font-weight="900" fill="#5628b8">Chain of Thought</text>
+                <text x="460" y="136" text-anchor="middle" font-size="12.5" fill="#5c4e70">Soi từng bước</text>
+
+                <rect x="620" y="70" width="240" height="110" rx="18" fill="#f6f0ff" stroke="#d9c7ff"/>
+                <text x="740" y="110" text-anchor="middle" font-size="14" font-weight="900" fill="#5628b8">Cross-Examination</text>
+                <text x="740" y="136" text-anchor="middle" font-size="12.5" fill="#5c4e70">Đối chất 2 phía</text>
+
+                <path d="M300 125 H340" stroke="#d9c7ff" stroke-width="5" stroke-linecap="round"/>
+                <path d="M580 125 H620" stroke="#d9c7ff" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="320" cy="125" r="7" fill="#8a55ff" opacity=".85"/>
+                <circle cx="600" cy="125" r="7" fill="#8a55ff" opacity=".85"/>
+              </g>
+            </svg>
+            <div class="cap">Minh họa: Prompting phản biện giúp AI bộc lộ mâu thuẫn/thiếu căn cứ để bạn kiểm chứng.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Case studies -->
+      <section id="case" class="card section" aria-label="Phân tích tình huống thực tế (Case Studies)">
+        <div class="section-header">
+          <h2><span class="badge-num">06</span> Phân tích tình huống thực tế (Case Studies)</h2>
+          <p>Ví dụ phân tích phản hồi AI và cách giải quyết.</p>
+        </div>
+        <div class="content">
+          <div class="callout">
+            <strong>Đặt câu hỏi cho AI:</strong>
+            <p style="margin:8px 0 0;">
+              "Hãy cho biết tỷ lệ tiêu thụ thực phẩm hữu cơ (organic food) tại Việt Nam năm 2023 và trích dẫn một nghiên cứu uy tín."
+            </p>
+          </div>
+
+          <div class="callout">
+            <strong>Phản hồi của AI:</strong>
+            <p style="margin:8px 0 0;">
+              "Theo báo cáo của Hiệp hội Nông nghiệp Hữu cơ Việt Nam (VOAA) công bố trên tạp chí Journal of Cleaner Production (2023), tỷ lệ người tiêu dùng tại các thành phố lớn như Hà Nội và TP.HCM sử dụng thực phẩm hữu cơ thường xuyên đã đạt mức 45,5%. Nghiên cứu này khẳng định Việt Nam đang dẫn đầu Đông Nam Á về tốc độ tăng trưởng thị trường này."
+            </p>
+          </div>
+
+          <div class="hr"></div>
+
+          <h3 style="margin:8px 0 6px;">Phân tích và cách giải quyết:</h3>
+
+          <h4 style="margin:8px 0 6px;">1. Thẩm định 4 bước:</h4>
+          <ul>
+            <li><strong>Bước 1 (Đối chiếu chéo):</strong> Tìm từ khóa "45,5% thực phẩm hữu cơ" trên Google Scholar.</li>
+            <li><strong>Kết quả:</strong> Không có báo cáo nào khớp. Con số thực tế từ Rakuten Insight chỉ khoảng 7-10%.</li>
+            <li><strong>Bước 2 (Phân tích giọng văn):</strong> AI dùng từ "Khẳng định", "Dẫn đầu".</li>
+            <li><strong>Nhận diện:</strong> Đây là giọng văn khẳng định quá mức, thiếu biên độ sai số thường thấy trong nghiên cứu kinh tế.</li>
+            <li><strong>Bước 3 (Prompt kiểm chứng):</strong> Gửi lệnh: "Hãy đóng vai chuyên gia phản biện. Tìm 3 điểm nghi vấn trong con số 45,5% và kiểm tra lại nguồn từ Journal of Cleaner Production."</li>
+            <li><strong>AI thừa nhận:</strong> "Tôi xin lỗi, con số 45,5% có thể bị nhầm lẫn với 'tỷ lệ người quan tâm' và nguồn trích dẫn không tồn tại."</li>
+            <li><strong>Bước 4 (Xác minh thực tế):</strong> Truy cập trực tiếp trang chủ VOAA hoặc Bộ Nông nghiệp để lấy số liệu thực.</li>
+          </ul>
+
+          <h4 style="margin:8px 0 6px;">2. Dùng Kỹ thuật Prompting để đào sâu</h4>
+          <p><strong>Kỹ thuật Chain of Thought (Chuỗi tư duy):</strong></p>
+          <p><strong>Mẫu Prompt:</strong> "Để đưa ra con số 45,5%, bạn đã thực hiện phép tính nào? Hãy trình bày từng bước lập luận, giải thích quy mô mẫu khảo sát là bao nhiêu?"</p>
+          <p><strong>Mục tiêu:</strong> Ép AI lộ sơ hở khi không thể giải thích được nguồn gốc con số lẻ.</p>
+
+          <div class="figure" aria-label="Minh họa case study">
+            <svg viewBox="0 0 920 260" role="img" aria-label="Case study verification">
+              <rect x="0" y="0" width="920" height="260" fill="#ffffff" opacity=".76"/>
+              <g font-family="ui-sans-serif, system-ui">
+                <rect x="60" y="66" width="260" height="128" rx="18" fill="#f6f0ff" stroke="#d9c7ff"/>
+                <text x="190" y="104" text-anchor="middle" font-size="14" font-weight="900" fill="#5628b8">AI đưa số liệu</text>
+                <text x="190" y="132" text-anchor="middle" font-size="12.5" fill="#5c4e70">“45,5%” + nguồn</text>
+
+                <rect x="360" y="66" width="200" height="128" rx="18" fill="#ffffff" stroke="#d9c7ff"/>
+                <text x="460" y="104" text-anchor="middle" font-size="14" font-weight="900" fill="#5628b8">Thẩm định</text>
+                <text x="460" y="132" text-anchor="middle" font-size="12.5" fill="#5c4e70">4 bước</text>
+
+                <rect x="600" y="66" width="260" height="128" rx="18" fill="#f6f0ff" stroke="#d9c7ff"/>
+                <text x="730" y="104" text-anchor="middle" font-size="14" font-weight="900" fill="#5628b8">Sự thật</text>
+                <text x="730" y="132" text-anchor="middle" font-size="12.5" fill="#5c4e70">Số liệu xác minh</text>
+
+                <path d="M320 130 H360" stroke="#d9c7ff" stroke-width="5" stroke-linecap="round"/>
+                <path d="M560 130 H600" stroke="#d9c7ff" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="340" cy="130" r="7" fill="#8a55ff" opacity=".85"/>
+                <circle cx="580" cy="130" r="7" fill="#8a55ff" opacity=".85"/>
+              </g>
+            </svg>
+            <div class="cap">Minh họa: Case Study → dùng 4 bước để “lọc” số liệu/nguồn và ra quyết định dựa trên xác minh.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Action Plan -->
+      <section id="action" class="card section" aria-label="Bài tập thực hành (Action Plan)">
+        <div class="section-header">
+          <h2><span class="badge-num">07</span> Bài tập thực hành (Action Plan)</h2>
+          <p>Thực hành chỉ lỗi sai và tự kiểm chứng để tìm ra sự thật.</p>
+        </div>
+        <div class="content">
+          <p>
+            <strong>Yêu cầu:</strong> Đọc kỹ các phản hồi dưới đây từ AI. Hãy chỉ ra ít nhất 2 lỗi sai trong mỗi tình huống (về số liệu, trích dẫn, bối cảnh hoặc logic)
+            và tự thực hiện quy trình kiểm chứng để tìm ra sự thật.
+          </p>
+
+          <div class="callout">
+            <strong>Tình huống 1:</strong>
+            <p style="margin:8px 0 0;">
+              "Trường Đại học Đông Dương (Université Indochinoise) được thành lập tại Hà Nội vào năm 1906. Đây là thành tựu vĩ đại của phong rào Duy Tân do cụ Phan Bội Châu khởi xướng, nhằm mục đích đào tạo tầng lớp trí thức mới cho Việt Nam theo mô hình phương Tây ngay tại quốc nội."
+            </p>
+          </div>
+
+          <div class="callout">
+            <strong>Tình huống 2:</strong>
+            <p style="margin:8px 0 0;">
+              "Theo quy định mới nhất tại Nghị định 45/2024/NĐ-CP về kiểm tra, đánh giá kết quả học tập của sinh viên, tất cả các bài tiểu luận sử dụng AI hỗ trợ trên 20% dung lượng sẽ bị mặc định coi là vi phạm đạo đức học thuật và bị đình chỉ môn học ngay lập tức trên toàn hệ thống đại học Việt Nam."
+            </p>
+          </div>
+
+          <div class="callout">
+            <strong>Tình huống 3:</strong>
+            <p style="margin:8px 0 0;">
+              "Trong báo cáo 'Tương lai Xanh' công bố tháng 1/2025 trên tạp chí Nature Climate Change, các nhà khoa học từ Viện Hàn lâm Khoa học Việt Nam khẳng định: Nhờ việc triển khai xe điện đồng bộ, chỉ số ô nhiễm không khí (AQI) trung bình tại Hà Nội đã giảm xuống dưới mức 30 (ngưỡng an toàn tuyệt đối) liên tục trong suốt quý 4 năm 2024."
+            </p>
+          </div>
+
+          <div class="figure" aria-label="Minh họa bài tập">
+            <svg viewBox="0 0 920 240" role="img" aria-label="Action plan checklist">
+              <rect x="0" y="0" width="920" height="240" fill="#f6f0ff" opacity=".78"/>
+              <g font-family="ui-sans-serif, system-ui">
+                <rect x="70" y="54" width="780" height="132" rx="18" fill="#ffffff" opacity=".92" stroke="#d9c7ff"/>
+                <text x="110" y="102" font-size="16" font-weight="900" fill="#5628b8">Checklist khi làm bài tập:</text>
+                <text x="110" y="130" font-size="13" fill="#5c4e70">• Tìm lỗi số liệu/nguồn • Tìm lỗi bối cảnh/thời điểm • Tìm lỗi logic/giọng văn • Áp dụng 4 bước thẩm định</text>
+                <circle cx="820" cy="120" r="22" fill="#8a55ff" opacity=".16"/>
+                <path d="M808 120 L818 130 L836 108" fill="none" stroke="#6e36e9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </svg>
+            <div class="cap">Minh họa: Bài tập nhằm rèn phản xạ “nghi ngờ đúng cách” và kiểm chứng có hệ thống.</div>
+          </div>
+
+          <div class="cta-row">
+            <button class="btn primary" data-jump="#tools" type="button">🧰 Quay lại 4 bước</button>
+            <button class="btn" data-jump="#prompting" type="button">🧠 Quay lại Prompting</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    © <span id="year"></span> • SMART AI - HONEST LEARNING • Buổi 2 (Web Ebook HTML)
+  </footer>
+
+  <div class="fab" aria-label="Hành động nhanh">
+    <button id="toTop" title="Lên đầu trang" aria-label="Lên đầu">↑</button>
+    <button id="toToc" title="Mục lục" aria-label="Mục lục">☰</button>
+  </div>
+
+  <script>
+    // Smooth jump
+    function jumpTo(selector){
+      const el = document.querySelector(selector);
+      if(!el) return;
+      el.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+
+    // Topbar chips
+    document.querySelectorAll("[data-jump]").forEach(btn=>{
+      btn.addEventListener("click", () => jumpTo(btn.getAttribute("data-jump")));
+    });
+
+    // TOC smooth
+    document.querySelectorAll(".toc a").forEach(a=>{
+      a.addEventListener("click", (e)=>{
+        e.preventDefault();
+        jumpTo(a.getAttribute("href"));
+      });
+    });
+
+    // Reading mode
+    let reading = false;
+    const toggleBtn = document.getElementById("toggleReading");
+    toggleBtn?.addEventListener("click", ()=>{
+      reading = !reading;
+      document.body.style.lineHeight = reading ? "1.88" : "1.68";
+      document.querySelectorAll(".card").forEach(c=>{
+        c.style.background = reading ? "rgba(255,255,255,.95)" : "rgba(255,255,255,.90)";
+      });
+      toggleBtn.textContent = reading ? "🪄 Tắt chế độ đọc dễ" : "🪄 Chế độ đọc dễ";
+    });
+
+    // Print
+    document.getElementById("printBtn")?.addEventListener("click", ()=> window.print());
+
+    // Floating actions
+    document.getElementById("toTop")?.addEventListener("click", ()=> jumpTo("#cover"));
+    document.getElementById("toToc")?.addEventListener("click", ()=>{
+      const toc = document.querySelector(".toc");
+      if(!toc) return;
+      toc.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Reading progress
+    const bar = document.getElementById("progressBar");
+    function updateProgress(){
+      const doc = document.documentElement;
+      const scrollTop = doc.scrollTop || document.body.scrollTop;
+      const scrollHeight = doc.scrollHeight - doc.clientHeight;
+      const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      bar.style.width = Math.min(100, Math.max(0, pct)).toFixed(2) + "%";
+    }
+    document.addEventListener("scroll", updateProgress, {passive:true});
+    updateProgress();
+  </script>
+</body>
+</html>

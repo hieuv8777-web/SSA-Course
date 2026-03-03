@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SMART AI - HONEST LEARNING | Trang bìa</title>
+  <meta name="description" content="Trang bìa SMART AI - HONEST LEARNING. Click để vào Buổi 1–4." />
+
+  <style>
+    :root{
+      --bg1:#f6fbff;
+      --bg2:#fff7fb;
+      --bg3:#fbf8ff;
+      --bg4:#fbf8f1;
+
+      --paper: rgba(255,255,255,.86);
+      --ink:#13202a;
+      --muted:#5a6a74;
+
+      --border: rgba(20, 40, 55, .10);
+      --shadow: 0 18px 46px rgba(20, 40, 55, .12);
+      --radius: 20px;
+      --maxw: 1120px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--ink);
+      background:
+        radial-gradient(920px 540px at 10% 5%, rgba(42,165,255,.16), transparent 60%),
+        radial-gradient(980px 560px at 92% 10%, rgba(255,74,166,.14), transparent 62%),
+        radial-gradient(920px 520px at 70% 92%, rgba(110,54,233,.12), transparent 60%),
+        radial-gradient(860px 520px at 18% 92%, rgba(139,111,63,.14), transparent 60%),
+        linear-gradient(180deg, #ffffff, #f7fbff);
+      overflow-x:hidden;
+      line-height:1.6;
+    }
+
+    a{color:inherit; text-decoration:none}
+
+    /* Top */
+    .topbar{
+      position: sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,.70);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar .inner{
+      max-width: var(--maxw);
+      margin:0 auto;
+      padding: 12px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .brand{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      min-width: 240px;
+    }
+    .logo{
+      width:38px;height:38px;border-radius: 16px;
+      background: linear-gradient(135deg, rgba(42,165,255,.85), rgba(255,74,166,.70));
+      box-shadow: 0 18px 30px rgba(20,40,55,.18);
+      position:relative; overflow:hidden;
+      flex:0 0 auto;
+    }
+    .logo:before{
+      content:"";
+      position:absolute; inset:-35%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.88), transparent 55%),
+        radial-gradient(circle at 70% 70%, rgba(255,255,255,.55), transparent 60%);
+      transform: rotate(12deg);
+    }
+    .brand h1{
+      margin:0;
+      font-size: 13px;
+      letter-spacing: .06em;
+    }
+    .brand p{
+      margin:2px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.78);
+      box-shadow: 0 12px 24px rgba(20,40,55,.08);
+      cursor:pointer;
+      user-select:none;
+      font-size: 13px;
+      color: var(--ink);
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover{background: rgba(255,255,255,.96); border-color: rgba(20,40,55,.18)}
+    .btn:active{transform: scale(.99)}
+
+    /* Hero */
+    .hero{
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 26px 16px 14px;
+      display:grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap: 16px;
+      align-items:stretch;
+    }
+    @media (max-width: 980px){
+      .hero{grid-template-columns: 1fr;}
+    }
+    .hero-card{
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(255,255,255,.86), rgba(255,255,255,.72));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+      min-height: 280px;
+    }
+    .hero-card .pad{padding: 22px 22px}
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(20,40,55,.10);
+      background: rgba(255,255,255,.78);
+      font-weight: 700;
+      font-size: 12px;
+      color: #1f2f3a;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:999px;
+      background: rgba(42,165,255,.95);
+      box-shadow: 0 0 0 6px rgba(42,165,255,.12);
+    }
+    .title{
+      margin: 12px 0 8px;
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height: 1.08;
+      letter-spacing: .02em;
+    }
+    .subtitle{
+      margin:0;
+      color: var(--muted);
+      max-width: 70ch;
+      font-size: 14.5px;
+    }
+
+    /* Preview illustration */
+    .illus{
+      width:100%;
+      height:auto;
+      display:block;
+      padding: 12px;
+    }
+
+    /* Grid of sessions */
+    .grid{
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 14px 16px 72px;
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .session{
+      grid-column: span 6;
+      border-radius: var(--radius);
+      background: var(--paper);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+      transition: transform .12s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .session:hover{
+      transform: translateY(-2px);
+      border-color: rgba(20,40,55,.16);
+      box-shadow: 0 22px 54px rgba(20,40,55,.14);
+    }
+    @media (max-width: 880px){
+      .session{grid-column: span 12;}
+    }
+    .session .head{
+      padding: 16px 16px 0;
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+      justify-content:space-between;
+    }
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid rgba(20,40,55,.10);
+      background: rgba(255,255,255,.74);
+      white-space: nowrap;
+    }
+    .tag .swatch{width:10px; height:10px; border-radius:999px;}
+    .session h2{
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.25;
+    }
+    .session p{
+      margin: 10px 16px 14px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .session .foot{
+      padding: 0 16px 16px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(20,40,55,.10);
+      background: rgba(255,255,255,.78);
+      font-size: 12.5px;
+      color: #1f2f3a;
+    }
+    .open{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(20,40,55,.10);
+      background: rgba(255,255,255,.78);
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .open:hover{background: rgba(255,255,255,.96)}
+    .banner{
+      height: 84px;
+      border-top: 1px solid rgba(20,40,55,.06);
+      background:
+        radial-gradient(320px 140px at 15% 35%, rgba(255,255,255,.72), transparent 65%),
+        linear-gradient(135deg, rgba(42,165,255,.15), rgba(255,74,166,.10));
+    }
+
+    /* tone backgrounds per card */
+    .b1 .banner{background:
+        radial-gradient(320px 140px at 15% 35%, rgba(255,255,255,.76), transparent 65%),
+        linear-gradient(135deg, rgba(42,165,255,.24), rgba(147,214,255,.10));}
+    .b2 .banner{background:
+        radial-gradient(320px 140px at 15% 35%, rgba(255,255,255,.76), transparent 65%),
+        linear-gradient(135deg, rgba(110,54,233,.20), rgba(195,166,255,.12));}
+    .b3 .banner{background:
+        radial-gradient(320px 140px at 15% 35%, rgba(255,255,255,.76), transparent 65%),
+        linear-gradient(135deg, rgba(233,44,140,.18), rgba(255,159,208,.12));}
+    .b4 .banner{background:
+        radial-gradient(320px 140px at 15% 35%, rgba(255,255,255,.76), transparent 65%),
+        linear-gradient(135deg, rgba(139,111,63,.18), rgba(234,216,180,.14));}
+
+    footer{
+      text-align:center;
+      color: var(--muted);
+      font-size: 12.5px;
+      padding: 20px 16px 34px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar" role="banner">
+    <div class="inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>SMART AI - HONEST LEARNING</h1>
+          <p>Trang bìa • Chọn buổi học để bắt đầu</p>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+        <button class="btn" id="printBtn" type="button">🖨️ In / Lưu PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Giới thiệu">
+    <div class="hero-card">
+      <div class="pad">
+        <div class="kicker"><span class="dot"></span> Web Ebook • 4 buổi học</div>
+        <h2 class="title">SMART AI - HONEST LEARNING</h2>
+        <p class="subtitle">
+          Nhấn vào từng thẻ bên dưới để mở Buổi 1–4. Nếu bạn lưu các file HTML trong cùng 1 thư mục,
+          các nút sẽ hoạt động ngay trên trình duyệt (offline).
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <a class="btn" href="#sessions">👇 Chọn buổi học</a>
+          <a class="btn" href="index1.html">▶️ Vào Buổi 1</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-card" aria-label="Minh họa">
+      <svg class="illus" viewBox="0 0 980 520" role="img" aria-label="Minh họa 4 buổi">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#2aa5ff" stop-opacity=".22"/>
+            <stop offset="1" stop-color="#ff4aa6" stop-opacity=".18"/>
+          </linearGradient>
+          <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#142837" flood-opacity=".12"/>
+          </filter>
+        </defs>
+
+        <rect x="0" y="0" width="980" height="520" rx="26" fill="rgba(255,255,255,.70)" stroke="rgba(20,40,55,.10)"/>
+        <path d="M120,110 C210,20 390,20 470,100 C560,190 710,170 760,250 C820,345 730,445 610,430 C500,415 455,500 330,470 C210,440 130,360 110,280 C92,210 80,150 120,110 Z"
+              fill="url(#g1)" opacity=".85"/>
+
+        <g filter="url(#sh)" font-family="ui-sans-serif, system-ui">
+          <!-- 4 cards -->
+          <g transform="translate(80 140)">
+            <rect x="0" y="0" width="200" height="240" rx="18" fill="rgba(255,255,255,.86)" stroke="rgba(20,40,55,.10)"/>
+            <rect x="18" y="18" width="164" height="10" rx="5" fill="rgba(42,165,255,.30)"/>
+            <rect x="18" y="44" width="120" height="10" rx="5" fill="rgba(20,40,55,.10)"/>
+            <rect x="18" y="64" width="154" height="10" rx="5" fill="rgba(20,40,55,.08)"/>
+            <text x="18" y="102" font-size="14" font-weight="900" fill="#143040">Buổi 1</text>
+            <text x="18" y="126" font-size="12.5" fill="#5a6a74">Nhận thức & Integrity</text>
+          </g>
+
+          <g transform="translate(300 120)">
+            <rect x="0" y="0" width="200" height="260" rx="18" fill="rgba(255,255,255,.86)" stroke="rgba(20,40,55,.10)"/>
+            <rect x="18" y="18" width="164" height="10" rx="5" fill="rgba(110,54,233,.26)"/>
+            <rect x="18" y="44" width="140" height="10" rx="5" fill="rgba(20,40,55,.10)"/>
+            <rect x="18" y="64" width="154" height="10" rx="5" fill="rgba(20,40,55,.08)"/>
+            <text x="18" y="102" font-size="14" font-weight="900" fill="#1c1630">Buổi 2</text>
+            <text x="18" y="126" font-size="12.5" fill="#5a6a74">Thẩm định & phản biện</text>
+          </g>
+
+          <g transform="translate(520 150)">
+            <rect x="0" y="0" width="200" height="230" rx="18" fill="rgba(255,255,255,.86)" stroke="rgba(20,40,55,.10)"/>
+            <rect x="18" y="18" width="164" height="10" rx="5" fill="rgba(233,44,140,.24)"/>
+            <rect x="18" y="44" width="120" height="10" rx="5" fill="rgba(20,40,55,.10)"/>
+            <rect x="18" y="64" width="154" height="10" rx="5" fill="rgba(20,40,55,.08)"/>
+            <text x="18" y="102" font-size="14" font-weight="900" fill="#2a1830">Buổi 3</text>
+            <text x="18" y="126" font-size="12.5" fill="#5a6a74">Nguyên tắc sử dụng AI</text>
+          </g>
+
+          <g transform="translate(740 132)">
+            <rect x="0" y="0" width="200" height="248" rx="18" fill="rgba(255,255,255,.86)" stroke="rgba(20,40,55,.10)"/>
+            <rect x="18" y="18" width="164" height="10" rx="5" fill="rgba(139,111,63,.24)"/>
+            <rect x="18" y="44" width="140" height="10" rx="5" fill="rgba(20,40,55,.10)"/>
+            <rect x="18" y="64" width="154" height="10" rx="5" fill="rgba(20,40,55,.08)"/>
+            <text x="18" y="102" font-size="14" font-weight="900" fill="#2b241a">Buổi 4</text>
+            <text x="18" y="126" font-size="12.5" fill="#5a6a74">Ứng dụng thực tiễn</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section id="sessions" class="grid" aria-label="Danh sách buổi học">
+    <!-- Session 1 -->
+    <a class="session b1" href="index1.html" aria-label="Mở Buổi 1">
+      <div class="head">
+        <div>
+          <h2>Buổi 1: Nhận thức về AI và đạo đức học thuật</h2>
+          <div class="tag" style="margin-top:8px;">
+            <span class="swatch" style="background:#2aa5ff"></span>
+            Tone: xanh da trời nhạt
+          </div>
+        </div>
+        <span class="pill">01</span>
+      </div>
+      <p>
+        Nắm nhận thức đúng về AI • phân biệt hỗ trợ học tập vs gian lận • nền tảng liêm chính học thuật.
+      </p>
+      <div class="banner" aria-hidden="true"></div>
+      <div class="foot">
+        <span class="pill">Bìa full màn hình • mục lục • minh họa</span>
+        <span class="open">Mở buổi 1 ➜</span>
+      </div>
+    </a>
+
+    <!-- Session 2 -->
+    <a class="session b2" href="index2.html" aria-label="Mở Buổi 2">
+      <div class="head">
+        <div>
+          <h2>Buổi 2: Thẩm định thông tin và tư duy phản biện</h2>
+          <div class="tag" style="margin-top:8px;">
+            <span class="swatch" style="background:#6e36e9"></span>
+            Tone: tím nhạt
+          </div>
+        </div>
+        <span class="pill">02</span>
+      </div>
+      <p>
+        Nhận diện ảo giác • thiên lệch • điểm cắt kiến thức • thẩm định 4 bước • prompting phản biện.
+      </p>
+      <div class="banner" aria-hidden="true"></div>
+      <div class="foot">
+        <span class="pill">Bìa full màn hình • ví dụ/case • UI tương đồng</span>
+        <span class="open">Mở buổi 2 ➜</span>
+      </div>
+    </a>
+
+    <!-- Session 3 -->
+    <a class="session b3" href="index3.html" aria-label="Mở Buổi 3">
+      <div class="head">
+        <div>
+          <h2>Buổi 3: Bộ nguyên tắc sử dụng AI</h2>
+          <div class="tag" style="margin-top:8px;">
+            <span class="swatch" style="background:#e92c8c"></span>
+            Tone: hồng nhạt
+          </div>
+        </div>
+        <span class="pill">03</span>
+      </div>
+      <p>
+        Xây hệ nguyên tắc hành vi: AI không thay thế tư duy • hiểu trước khi dùng • kiểm chứng • minh bạch.
+      </p>
+      <div class="banner" aria-hidden="true"></div>
+      <div class="foot">
+        <span class="pill">Checklist dạng bảng • minh họa • điều hướng nhanh</span>
+        <span class="open">Mở buổi 3 ➜</span>
+      </div>
+    </a>
+
+    <!-- Session 4 -->
+    <a class="session b4" href="index4.html" aria-label="Mở Buổi 4">
+      <div class="head">
+        <div>
+          <h2>Buổi 4: Ứng dụng thực tiễn hiệu quả</h2>
+          <div class="tag" style="margin-top:8px;">
+            <span class="swatch" style="background:#8b6f3f"></span>
+            Tone: màu be
+          </div>
+        </div>
+        <span class="pill">04</span>
+      </div>
+      <p>
+        Từ nguyên tắc → hành động: minh bạch/APA 7 • quy trình 4 bước • checklist trước khi nộp bài.
+      </p>
+      <div class="banner" aria-hidden="true"></div>
+      <div class="foot">
+        <span class="pill">APA 7 • quy trình • checkbox checklist</span>
+        <span class="open">Mở buổi 4 ➜</span>
+      </div>
+    </a>
+  </section>
+
+  <footer>
+    Tip: Đặt file <strong>Trang bìa</strong> và 4 file <strong>Buổi 1–4</strong> trong cùng thư mục để click mở hoạt động chuẩn (offline).
+  </footer>
+  
+  <script>
+    document.getElementById("printBtn")?.addEventListener("click", ()=> window.print());
+
+    // Open all sessions in new tabs (some browsers may block multiple popups unless user allows)
+    document.getElementById("openAll")?.addEventListener("click", ()=>{
+      const links = [
+        "index1.html",
+        "index2.html",
+        "index3.html",
+        "index4.html"
+      ];
+      links.forEach((u, i)=> setTimeout(()=> window.open(u, "_blank"), i*120));
+    });
+  </script>
+</body>
+</html>
